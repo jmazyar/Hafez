@@ -16,4 +16,4 @@ node assets/serve.mjs        # from the top folder, or: cd web && python3 -m htt
 
 To run the tests: `cd assets && npm ci && npx playwright install chromium && npm test`.
 
-Every push to `main` runs the tests and, if they pass, puts the app online with GitHub Pages; there are no releases or tags. To renew the screenshots of the README, run the **Publish** workflow from the Actions tab and tick the box. Before the first run, set **Settings → Pages → Source** to **GitHub Actions**.
+To put the app online, run the **Publish** workflow from the Actions tab. It runs the tests and, if they pass, updates the site on GitHub Pages; a push alone starts nothing, and there are no releases or tags. Tick the box to renew the screenshots of the README too. Before the first run, set **Settings → Pages → Source** to **GitHub Actions**.

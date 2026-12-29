@@ -1,11 +1,9 @@
 name: Publish
 
-# Every push to main puts the app on GitHub Pages, if the tests pass.
+# Started by hand from the Actions tab: "Run workflow". A push starts nothing.
+# It runs the tests and, if they pass, puts the app on GitHub Pages.
 # (Needs Settings → Pages → Source: GitHub Actions, once.)
-# It can also be started by hand from the Actions tab, to take new README screenshots.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
     inputs:
       screenshots:
@@ -16,7 +14,7 @@ on:
 permissions:
   contents: read
 
-# One at a time. Of several pushes that wait, only the newest is published.
+# One at a time.
 concurrency:
   group: hafez-publish
 
