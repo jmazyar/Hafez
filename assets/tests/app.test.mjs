@@ -67,6 +67,27 @@ test("a ghazal: two columns with the last couplet in the middle, and pages that 
   await page.waitForFunction(() => document.querySelector("h1").innerText === "غزل ۱");
 });
 
+test("a swipe goes to the next or the previous ghazal, in the direction of the language", async () => {
+  await open("#/poem/g5", { lang: "fa", viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const touch = await page.context().newCDPSession(page);
+  const swipe = async (from, to, time, id) => {
+    await page.waitForSelector(".couplet");
+    const point = (x) => [{ x, y: 500 }];
+    await touch.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: point(from) });
+    for (let i = 1; i <= 8; i++) { await page.waitForTimeout(time / 8); await touch.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: point(from + (to - from) * i / 8) }); }
+    await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await page.waitForFunction((n) => location.hash === `#/poem/${n}` && document.querySelector("h1").innerText.match(/\p{N}+/u)[0].replace(/[۰-۹]/g, (d) => d.charCodeAt(0) - 0x6f0).replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 0x660) === n.slice(1), id);
+  };
+  for (const lang of ["fa", "en", "ar", "zh"]) {
+    await page.selectOption("#language", lang);
+    await page.waitForFunction((l) => document.documentElement.lang === l, lang);
+    const [right, left] = [[100, 300], [300, 100]];
+    const [on, back] = ["fa", "ar"].includes(lang) ? [right, left] : [left, right];
+    await swipe(...on, 200, "g6");
+    await swipe(...back, 900, "g5"); // slowly
+  }
+});
+
 for (const width of [390, 800, 1280]) {
   test(`no verse is broken or cut, and nothing hangs over the side: ${width} pixels`, async () => {
     await open("#/poem/g43", { viewport: { width, height: 900 } });

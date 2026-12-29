@@ -3,7 +3,7 @@
 // A page marks its links to the previous and next page with data-turn="prev" and data-turn="next".
 // Where text runs left to right, moving the finger left goes on, as in a book; from right to left, the other way.
 
-const FAR = 60, FAST = 700, EDGE = 24; // pixels, milliseconds, and the edge that phones use for "back"
+const FAR = 60, FAST = 1500, EDGE = 24; // pixels, milliseconds, and the edge that phones use for "back"
 
 /** Follows the link that lies in this direction ("left" or "right": where the finger goes). */
 function turn(root, finger) {
