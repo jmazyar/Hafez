@@ -1,0 +1,150 @@
+/* style.css — the look of the app: a page of an old Persian manuscript, with ink in clouds of paper on gold, lapis blue and painted margins. */
+:root {
+  --lapis: #1d2f7e; --night: #0c1c66; --red: #7c2320; --gold: #c9a548; --light-gold: #e9c65c; --turquoise: #4fa69a;
+  --paper: #f3e9d4; --cloud: #f8efdc; --ink: #21160f; --light: #f8efdc; --line: #cdb27a; --side: clamp(12px, 3.5vw, 48px);
+  --leaf-gold: linear-gradient(100deg, #b4934033, #f0d98466 22%, #a9883733 41%, #e8cd7455 63%, #b0903a33 82%, #f0dc9055), #bfa04a;
+  --ui: "Alegreya Sans", Vazirmatn, sans-serif; --title: Alegreya, "Noto Nastaliq Urdu", serif; --nastaliq: "Noto Nastaliq Urdu", serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--night); -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--night); color: var(--light); font: 18px/1.6 var(--ui); }
+html[lang="fa"] body, [lang="fa"] { font-family: Vazirmatn, sans-serif; }
+[lang="en"] { font-family: var(--ui); }
+main { flex: 1; display: flex; flex-direction: column; outline: 0; }
+a { color: inherit; text-underline-offset: .18em; }
+:focus-visible { outline: 3px solid #f0a92c; outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--title); line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(34px, 4vw, 46px); } h2 { font-size: clamp(28px, 3vw, 38px); }
+:lang(fa):is(h1, h2, h3), :lang(fa) :is(h1, h2, h3) { font-family: var(--nastaliq); line-height: 2.1; }
+h1:lang(fa) { font-size: clamp(28px, 3.4vw, 38px); } h2:lang(fa) { font-size: clamp(24px, 2.6vw, 30px); }
+img { max-width: 100%; height: auto; }
+.skip { position: absolute; inset-inline-start: 8px; top: -80px; z-index: 5; background: var(--light-gold); color: var(--ink); padding: 10px 16px; }
+.skip:focus { top: 8px; }
+
+#top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; padding: 10px var(--side); padding-top: max(10px, env(safe-area-inset-top)); }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-size: 22px; }
+.brand img { flex: none; border-radius: 50%; }
+#top nav { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+#top nav a { padding: 8px 0; text-decoration: none; border-bottom: 2px solid transparent; }
+#top nav a:hover, #top nav [aria-current] { border-color: var(--light-gold); }
+#language { margin-inline-start: auto; min-height: 44px; padding: 4px 12px; border: 1px solid #7d92cf; border-radius: 7px; background: var(--night); color: var(--light); font: inherit; cursor: pointer; } #language option { font-family: system-ui, sans-serif; }
+.button { display: inline-flex; flex-direction: column; justify-content: center; min-height: 46px; padding: 6px 22px; border: 1.5px solid transparent; border-radius: 4px; background: none; font: inherit; font-weight: 700; line-height: 1.35; text-decoration: none; cursor: pointer; }
+.button small { font-weight: 400; font-size: 15px; }
+.gold { background: var(--light-gold); color: #2a1608; } .gold:hover { background: #f4d37a; }
+.line-button { border-color: var(--light-gold); background: var(--night); color: #fff7e2; font-weight: 400; } .line-button:hover { background: #24408f; }
+.red { background: var(--red); color: #fff7e2; } .red:hover { background: #97293a; }
+.red-line { border-color: var(--red); color: var(--red); } .red-line:hover { background: #ead9bb; }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+
+
+.hero { position: relative; background: #0f2273; }
+.hero > img { display: block; width: 100%; height: min(74vh, 58vw); object-fit: cover; object-position: 50% 45%; }
+.hero-text { position: absolute; inset-block: 0; left: var(--side); width: 21%; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+.hero-text .buttons { flex-direction: column; align-items: stretch; text-align: center; } .hero h1 { font-size: clamp(50px, 6.2vw, 92px); line-height: 1; font-weight: 800; color: #fff4d2; } .hero h1:lang(fa) { font-size: clamp(46px, 6vw, 88px); line-height: 1.9; }
+.hero p { margin: 0; font-size: clamp(17px, 1.5vw, 21px); }
+.paper { background: var(--paper); color: var(--ink); padding: 44px var(--side) 56px; } .paper.full { flex: 1; padding-top: 32px; }
+.opening { background: var(--paper); color: var(--ink); padding: 44px var(--side) 52px; } .opening > h2 { text-align: center; margin-bottom: 20px; color: var(--red); }
+.middle { justify-content: center; margin: 28px 0 0; }
+.invite { background: #5e1a1c; display: flex; align-items: center; justify-content: center; gap: 24px clamp(24px, 6vw, 90px); padding: 48px var(--side); }
+.invite img { width: clamp(110px, 18vw, 210px); box-shadow: 0 10px 30px #0008; } .invite div { max-width: 34em; } .invite p { font-size: 20px; } .invite h2 { color: #f6d987; }
+.parts { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 0 44px; }
+.parts a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; height: 100%; align-content: start; padding: 14px 0 18px; border-top: 1px solid var(--line); text-decoration: none; }
+.parts strong { font: 700 24px/1.4 var(--title); color: var(--red); } .parts strong:lang(fa), :lang(fa) .parts strong { font: 700 20px/2.1 var(--nastaliq); } .parts span { flex-basis: 100%; } .parts a:hover strong { text-decoration: underline; }
+.offline { padding: 44px var(--side); display: flex; flex-wrap: wrap; align-items: center; gap: 24px 64px; } .offline > div:first-child { flex: 1 1 380px; } .offline p { margin: 8px 0 0; font-size: 19px; max-width: 36em; }
+#foot { display: flex; flex-wrap: wrap; gap: 6px 26px; padding: 18px var(--side) 26px; border-top: 1px solid #3c549a; font-size: 16px; }
+.intro { margin: 8px 0 18px; font-size: 19px; max-width: 44em; }
+
+/* A page of the manuscript. It is Persian and runs from right to left in both languages; its broad margin is at the right, as on a left-hand page of a book. */
+.page { flex: 1; background: var(--paper); color: var(--ink); padding: 14px var(--side) 48px; }
+.page > * { max-width: 1160px; margin-inline: auto; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; margin-bottom: 6px; } .tools > :first-child { margin-inline-end: auto; }
+.tools :is(a, button) { min-height: 44px; display: inline-flex; align-items: center; } .tools button { border: 0; padding: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: .18em; cursor: pointer; }
+.folio { direction: rtl; max-width: 1160px; margin-inline: auto; border: 28px solid transparent; border-image: url(../img/spikes.svg) 28 / 28px / 0 round; background: url(../img/margin.webp) right 0 top 0 / 190px auto repeat-y padding-box, url(../img/margin.webp) left -56px top 0 / 96px auto repeat-y padding-box, var(--paper); padding: 24px 206px 30px 54px; }
+.leaf { container: leaf / inline-size; border: 3px solid var(--gold); outline: 1px solid #6f5418; background: var(--paper); padding: 5px; box-shadow: 0 0 0 5px var(--paper), 0 0 0 6px #6f5418; }
+.head { position: relative; aspect-ratio: 1400 / 238; background: url(../img/panel.webp) center / 100% 100%; } .head.dome { aspect-ratio: 1400 / 933; background-image: url(../img/head.webp); }
+.cartouche { position: absolute; inset: 14% 27% 20%; margin: 0; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--ink); font-weight: 400; font-size: clamp(15px, 4cqi, 32px); line-height: 1.3; }
+.folio .cartouche:lang(fa), .folio .cartouche :lang(fa) { font: 400 clamp(13px, 3.4cqi, 27px)/1.9 var(--nastaliq); }
+.dome .cartouche { inset: 79% 27% 5.5%; }
+.verses { container: verses / inline-size; background: var(--leaf-gold); border: 1px solid #6f5418; border-top-width: 2px; padding: 6px 4px; font-family: var(--nastaliq); }
+.couplet { margin: 0; padding: 3px 0; display: grid; grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr); position: relative; }
+.couplet::before { content: ""; grid-column: 2; grid-row: 1; margin-block: -6px; background: url(../img/vine.svg) center / 30px 100%, var(--cloud); border-inline: 1.500px solid #6f5418; }
+.couplet:first-child::before { margin-top: -9px; } .couplet:last-child::before { margin-bottom: -9px; }
+.couplet > span { --size: clamp(11px, calc((50cqi - 53px) / var(--long) * .97), 30px); grid-row: 1; font-size: var(--size); line-height: 2.05; border: 16px solid transparent; border-image: url(../img/cloud.svg) 20 fill / 16px round; padding: 0 2px; min-height: 60px; text-align: justify; text-align-last: justify; }
+.couplet.closing, .couplet.refrain { grid-template-columns: 1fr minmax(0, calc(50cqi + 20px)) 1fr; }
+.couplet:is(.closing, .refrain) > span { grid-column: 2; grid-row: auto; }
+.couplet:is(.closing, .refrain)::before { content: none; }
+.closing { border-top: 2px solid #6f5418; margin-top: 3px; background: url(../img/ornament.webp) right center / calc(25cqi - 14px) auto no-repeat, url(../img/ornament.webp) left center / calc(25cqi - 14px) auto no-repeat; min-height: calc(25cqi - 14px); align-content: center; }
+.target > span { filter: sepia(.9) saturate(1.5); }
+@container verses (max-width: 640px) {
+  .couplet, .couplet.closing, .couplet.refrain { display: block; padding: 5px 0; } .couplet::before { content: none; }
+  .couplet > span { display: block; --size: clamp(14px, calc((100cqi - 29px) / var(--long) * .97), 28px); min-height: 0; border-width: 13px; border-image-width: 13px; padding: 0 1px; text-wrap: balance; }
+  .couplet > span + span { margin-top: -5px; } .couplet + .couplet { border-top: 1.500px solid #6f541899; }
+  .closing { background: none; } .closing::after { content: ""; display: block; height: 96px; margin: 6px 0 2px; background: url(../img/ornament.webp) center / auto 100% no-repeat; }
+}
+.hint { margin-top: 16px; font-size: 16px; text-align: center; }
+.about { text-align: center; margin-top: 14px; color: var(--red); }
+.turn { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 18px; }
+
+/* The faal. */
+.faal { flex: 1; background: radial-gradient(circle at 50% 40%, #243a96, var(--night) 75%); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 36px clamp(32px, 7vw, 110px); padding: 40px var(--side) 56px; }
+.faal-text { flex: 0 1 33em; } .faal h1 { color: #f6d987; } .steps { padding-inline-start: 1.300em; font-size: 20px; } .steps:lang(fa), :lang(fa) .steps { list-style: persian; font-size: 18px; } .steps li { margin: 6px 0; }
+.faal blockquote { margin: 10px 0 12px; padding: 12px 20px; border-block: 1px solid var(--gold); font: 21px/2.3 var(--nastaliq); text-align: center; color: #fff1c9; } .vow { margin: 0 0 12px; font: italic 18px/1.5 Alegreya, serif; }
+.book { position: relative; width: min(330px, 70vw); aspect-ratio: 2 / 3; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; perspective: 1500px; margin-bottom: 58px; }
+.book img { position: absolute; inset: 0; width: 100%; height: 100%; box-shadow: 0 14px 40px #000a; transform-origin: 100% 50%; transition: transform 1.100s cubic-bezier(.5, 0, .3, 1); backface-visibility: hidden; }
+.book .pages { position: absolute; inset: 5px; background: linear-gradient(to left, #cdbb93, var(--cloud) 14%); border: 1px solid #a98; box-shadow: inset 0 0 0 9px var(--cloud), inset 0 0 0 11px var(--gold); }
+.book b { position: absolute; inset: calc(100% + 14px) -30px auto; font-size: 20px; color: #f6d987; text-decoration: underline; text-underline-offset: .3em; }
+.book:hover img { transform: rotateY(9deg); } .book.open img { transform: rotateY(115deg); }
+.says, .shahed { max-width: 760px !important; margin-top: 30px; text-align: center; } .says h2, .shahed h2 { font-size: 25px; color: var(--red); } .shahed .verses { text-align: start; margin-block: 12px; }
+.says p { margin: 6px 0; font: 23px/1.5 var(--title); } :lang(fa) .says p { font: 20px/2.1 Vazirmatn, sans-serif; } .says small { font-size: 15px; }
+
+/* The list of poems. */
+.filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 18px; }
+.filter a, .letters button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 2px 16px; border: 1px solid #a07b3a; border-radius: 4px; text-decoration: none; font-size: 17px; } .filter a:hover, .letters button:hover { background: #ead9bb; }
+.filter [aria-current], .filter [aria-current]:hover { background: var(--lapis); border-color: var(--lapis); color: #fff7e2; }
+.letters { direction: rtl; display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 20px; } .letters button { min-width: 44px; padding: 2px 8px; background: none; color: inherit; font: 700 20px/1 Vazirmatn, sans-serif; cursor: pointer; }
+.letter { border-top: 2px solid var(--gold); padding: 6px 0 22px; } .letter h2, .letter h2:lang(fa) { font: 700 28px/1.8 Vazirmatn, sans-serif; color: var(--red); }
+.firsts { direction: rtl; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 0 40px; } .firsts a { display: flex; gap: 14px; align-items: baseline; padding: 2px 0; text-decoration: none; border-bottom: 1px solid #dcc89a; } .firsts a:hover { background: #ead9bb; }
+.firsts small { min-width: 1.800em; color: var(--red); font-size: 15px; } .firsts span { font: 17px/2.3 var(--nastaliq); }
+.found .hit { display: flex; flex-wrap: wrap; gap: 0 36px; font: 19px/2.2 var(--nastaliq); }
+
+#search { margin: 16px 0; } #search label { display: block; margin-bottom: 6px; }
+.search-row { display: flex; gap: 10px; max-width: 640px; } #q { flex: 1; min-width: 0; min-height: 46px; padding: 6px 14px; font: inherit; border: 1.5px solid #8a6a30; border-radius: 4px; background: #fffaf0; color: var(--ink); }
+.found { list-style: none; margin: 0; padding: 0; max-width: 860px; } .found a { display: block; padding: 12px 0; border-bottom: 1px solid #cdb27a; text-decoration: none; } .found a:hover { background: #ead9bb; }
+.found small { display: block; font-size: 16px; color: var(--red); } .hit-en { display: block; font: 21px/1.4 Alegreya, serif; } .hit-fa { display: block; font: 20px/2.2 var(--nastaliq); }
+dialog { border: 3px solid var(--gold); background: var(--paper); color: var(--ink); max-width: 540px; padding: 24px 28px; } dialog::backdrop { background: #0a1433cc; } dialog li { margin: 8px 0; }
+
+.credit { position: relative; } .credit summary { padding: 0; color: inherit; list-style: none; text-decoration: underline dotted; text-underline-offset: .25em; } .credit summary::-webkit-details-marker { display: none; }
+.credit p { position: absolute; inset-inline-start: 0; bottom: calc(100% + 6px); z-index: 3; width: max-content; max-width: min(320px, 80vw); margin: 0; padding: 10px 14px; background: var(--paper); color: var(--ink); border: 2px solid var(--gold); border-radius: 4px; line-height: 1.45; }
+.swipe-hint { display: none; margin: 14px 0 0; font-size: 16px; } @media (pointer: coarse) { .swipe-hint { display: block; } }
+
+@media (max-width: 900px) { .folio { background: url(../img/margin.webp) right 0 top 0 / 74px auto repeat-y padding-box, var(--paper); padding: 14px 84px 18px 14px; } }
+@media (max-width: 760px) {
+  .hero > img { height: 56vw; min-height: 250px; object-position: 78% 50%; } .hero-text { position: static; width: auto; } .hero-text .buttons { flex-direction: row; } .hero-text { padding: 20px var(--side) 30px; }
+  .invite { align-items: flex-start; }
+}
+@media (max-width: 1000px) { #foot { position: relative; } .credit { position: static; } .credit p { inset-inline: 16px; bottom: auto; transform: translateY(calc(-100% - 2.200em)); width: auto; max-width: none; } }
+@media (max-width: 600px) {
+  body { font-size: 17px; } .brand { font-size: 20px; }
+  #top nav { order: 3; width: 100%; justify-content: space-between; }
+  .page, .opening { padding-inline: 1px; } .page > :not(.folio, .verses) { padding-inline: 12px; }
+  .folio { border-width: 11px; border-image-width: 11px; background-size: 24px auto, auto; padding: 6px 27px 7px 5px; } .leaf { padding: 0; border-width: 2px; box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px #6f5418; } .verses { padding-inline: 1px; border-inline: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .book img { transition: none; } }
+@media print { #top, #foot, .tools, .turn, .hint, .buttons { display: none; } body, .page { background: none; } }
+
+/* The meaning of a word of the text: a panel at the bottom of the window, and a card in the search. */
+.persian :is(span, p) { cursor: pointer; }
+::highlight(word) { background-color: #f0c45c; color: #2a1a12; }
+#meaning { position: fixed; inset: auto 0 0; z-index: 4; width: min(680px, 100%); max-width: none; max-height: min(46vh, 460px); margin: 0 auto; padding: 0; border-bottom: 0; box-shadow: 0 -6px 24px #0a143355; }
+#meaning[open] { display: flex; flex-direction: column; }
+.word-head { display: flex; align-items: center; gap: 8px 18px; padding: 8px 18px; border-bottom: 1px solid var(--gold); }
+.word-head h2 { flex: 1; font-size: 24px; line-height: 1.9; color: var(--red); text-align: start; }
+.word-head h2:dir(rtl) { order: 1; } html[dir="rtl"] .word-head h2 { order: 0; }
+.word-head a { font-size: 16px; } .word-head button { min-height: 44px; padding: 0 16px; border: 1px solid var(--red); background: none; color: var(--red); font: inherit; font-size: 16px; cursor: pointer; }
+.word-text { overflow-y: auto; padding: 10px 20px max(16px, env(safe-area-inset-bottom)); }
+.word-text p, .meaning p { margin: 4px 0; } .word-text .from, .meaning .from { font-size: 13px; margin-top: 10px; }
+.entry { margin: 0 0 10px; } .entry h3, .entry h3:lang(fa) { font: 700 19px/1.9 Vazirmatn, sans-serif; color: var(--red); } .entry small { font-weight: 400; font-size: 16px; color: var(--ink); }
+.entry ol { list-style: persian; margin: 0; padding-inline-start: 26px; } .entry li { margin: 2px 0; } .entry p, .entry li { font-size: 17px; line-height: 1.9; }
+.meaning { max-width: 760px; margin: 20px 0; padding: 14px 20px; background: #f8ecd0; border: 1px solid var(--gold); }
+@media print { #meaning { display: none; } }
+.more-words { margin-top: 10px; font-size: 16px; } .more-words summary { cursor: pointer; padding: 6px 0; } .more-words p { display: flex; flex-wrap: wrap; gap: 6px 18px; } .more-words a { font-size: 17px; padding: 4px 0; }

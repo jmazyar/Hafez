@@ -1,0 +1,163 @@
+// Browser tests of the app. Run with:  cd assets && npm test
+import { test, before, after, afterEach } from "node:test";
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+import { startServer } from "../serve.mjs";
+
+let server, browser, url, page, errors;
+before(async () => {
+  server = await startServer(0); // any free port
+  url = `http://127.0.0.1:${server.address().port}/`;
+  browser = await chromium.launch();
+});
+after(async () => { await browser?.close(); server?.close(); });
+async function open(hash = "", { lang, ...options } = {}) {
+  page = await browser.newPage({ viewport: { width: 1280, height: 900 }, ...options });
+  page.setDefaultTimeout(10000);
+  errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  if (lang) await page.addInitScript((l) => { if (!localStorage.getItem("hafez.lang")) localStorage.setItem("hafez.lang", JSON.stringify(l)); }, lang);
+  await page.goto(url + hash);
+  await page.waitForSelector("main h1");
+}
+const go = (hash) => page.evaluate((h) => { location.hash = h; }, hash);
+afterEach(async () => { if (page) { await page.context().close(); page = null; assert.deepEqual(errors, []); } });
+
+test("starts in Persian, right to left; English can be chosen and is remembered", async () => {
+  await open("", { locale: "en-US" });
+  assert.equal(await page.getAttribute("html", "dir"), "rtl");
+  assert.equal(await page.locator(".hero h1").innerText(), "حافظ");
+  await page.selectOption("#language", "en");
+  await page.waitForSelector('html[dir="ltr"]');
+  await page.reload();
+  assert.equal(await page.locator(".hero h1").innerText(), "Hafez");
+});
+
+test("the first page shows the first ghazal, and leads to the parts of the Divan", async () => {
+  await open();
+  assert.equal(await page.locator(".opening .couplet").count(), 7);
+  assert.equal(await page.locator(".parts li").count(), 6);
+  await page.click('.parts a[href="#/divan/r"]');
+  await page.waitForFunction(() => document.querySelectorAll(".firsts li").length === 42);
+});
+
+test("the ghazals are listed by letter; a letter leads to its place, and Back returns there", async () => {
+  await open("#/divan");
+  assert.equal(await page.locator(".firsts li").count(), 495);
+  await page.click('[data-letter="م"]');
+  await page.waitForFunction(() => Math.abs(document.querySelector("#letter-م h2").getBoundingClientRect().top) < 40);
+  await page.click("#letter-م .firsts a >> nth=0");
+  await page.waitForSelector(".folio");
+  await page.goBack();
+  await page.waitForSelector(".letters");
+  await page.waitForFunction(() => scrollY > 1000);
+});
+
+test("a ghazal: two columns with the last couplet in the middle, and pages that turn", async () => {
+  await open("#/poem/g1");
+  assert.equal(await page.locator("h1").innerText(), "غزل ۱");
+  const box = (s) => page.locator(s).boundingBox();
+  const [a, b] = [await box("#p0 span:nth-child(1)"), await box("#p0 span:nth-child(2)")];
+  assert.ok(a.x > b.x + b.width - 1 && Math.abs(a.y - b.y) < 2, "the first half stands at the right");
+  const [c, d] = [await box(".closing span:nth-child(1)"), await box(".closing span:nth-child(2)")];
+  assert.ok(Math.abs(c.x - d.x) < 2 && d.y > c.y + 20);
+  await page.keyboard.press("ArrowLeft"); // a Persian book goes on to the left
+  await page.waitForFunction(() => document.querySelector("h1").innerText === "غزل ۲");
+  await page.click('[data-turn="prev"]');
+  await page.waitForFunction(() => document.querySelector("h1").innerText === "غزل ۱");
+});
+
+for (const width of [390, 800, 1280]) {
+  test(`no verse is broken or cut, and nothing hangs over the side: ${width} pixels`, async () => {
+    await open("#/poem/g43", { viewport: { width, height: 900 } });
+    for (const id of ["g43", "g374", "q1", "m2", "a45", "r1"]) {
+      await go(`#/poem/${id}`);
+      await page.waitForSelector(`[data-copy="${id}"]`);
+      await page.waitForTimeout(150); // the verses are measured
+      const broken = await page.evaluate(() => [...document.querySelectorAll(".couplet > span")].filter((e) => {
+        const r = document.createRange(); r.selectNodeContents(e);
+        const tops = [...r.getClientRects()].map((x) => x.top);
+        return Math.max(...tops) - Math.min(...tops) > parseFloat(getComputedStyle(e).fontSize) || e.scrollWidth > e.clientWidth + 1;
+      }).map((e) => e.textContent));
+      assert.deepEqual(broken, [], id);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), id);
+    }
+  });
+}
+
+test("a faal: the wish, the opened book, the ghazal with its reading and witness", async () => {
+  await open("#/faal");
+  assert.match(await page.locator("blockquote").innerText(), /ای حافظ شیرازی/);
+  await page.click("[data-open]");
+  await page.waitForSelector(".fortune");
+  const id = Number(/#\/faal\/g(\d+)$/.exec(page.url())[1]);
+  assert.ok(id >= 1 && id <= 495);
+  assert.ok((await page.locator(".says p").innerText()).length > 80);
+  assert.equal(await page.locator(".shahed a").getAttribute("href"), `#/poem/g${(id % 495) + 1}`);
+  const verse = await page.locator("#p0").innerText();
+  await page.reload(); // the same faal again
+  assert.equal(await page.locator("#p0").innerText(), verse);
+  await page.click('.middle a[href="#/faal"]');
+  await page.waitForSelector("[data-open]");
+});
+
+test("leaving while the book opens does not pull the reader back", async () => {
+  await open("#/faal");
+  await page.click("[data-open]");
+  await page.click('#top a[href="#/divan"]');
+  await page.waitForSelector(".letters");
+  await page.waitForTimeout(1300);
+  assert.match(page.url(), /#\/divan$/);
+});
+
+test("the faal in English has an English reading; only ghazals are fortunes", async () => {
+  await open("#/faal/g1", { lang: "en" });
+  assert.match(await page.locator(".says p").innerText(), /^[^\u0600-\u06ff]+$/);
+  await go("#/faal/r1");
+  await page.waitForFunction(() => /nothing at this address/.test(document.querySelector("main").innerText));
+});
+
+test("a click on a word shows its meaning; Escape closes it", async () => {
+  await open("#/poem/g2");
+  await page.waitForTimeout(200);
+  const at = await page.locator("#p1 span").first().evaluate((e) => { // دلم ز صومعه بگرفت
+    const i = e.textContent.indexOf("صومعه"), r = document.createRange();
+    r.setStart(e.firstChild, i + 1); r.setEnd(e.firstChild, i + 3);
+    const b = r.getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2];
+  });
+  await page.mouse.click(...at);
+  await page.waitForSelector("#meaning[open]");
+  assert.match(await page.locator("#meaning").innerText(), /صومعه[\s\S]*عبادتگاه/);
+  await page.keyboard.press("Escape");
+  await page.waitForSelector("#meaning", { state: "hidden" });
+});
+
+test("the search finds couplets, meanings and numbers, and marks the couplet", async () => {
+  await open("#/search");
+  await page.fill("#q", "ترک شیرازی");
+  await page.keyboard.press("Enter");
+  await page.click('#results a[href="#/poem/g3/0"]');
+  await page.waitForSelector("#p0.target");
+  await go(`#/search/${encodeURIComponent("رند")}`);
+  await page.waitForSelector(".meaning .entry");
+  await go(`#/search/${encodeURIComponent("۲۵۵")}`);
+  await page.waitForSelector('#results a[href="#/poem/g255/0"]');
+});
+
+test("a poem can be copied; a wrong address says so", async () => {
+  await open("#/poem/g1", { permissions: ["clipboard-read", "clipboard-write"] });
+  await page.click("[data-copy]");
+  await page.waitForFunction(() => document.querySelector("[data-copy]").textContent === "رونوشت برداشته شد");
+  assert.equal((await page.evaluate(() => navigator.clipboard.readText())).split("\n\n").length, 7);
+  await go("#/poem/g999");
+  await page.waitForFunction(() => /چیزی نیست/.test(document.querySelector("main").innerText));
+});
+
+test("it opens without internet after the first visit", async () => {
+  await open();
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => {}));
+  await page.context().setOffline(true);
+  await go("#/faal/g5");
+  await page.reload();
+  await page.waitForSelector(".fortune .says");
+});
