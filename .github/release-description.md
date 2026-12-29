@@ -5,4 +5,3 @@ The Divan of Hafez: all his poems in Persian on pages like an old manuscript; th
 ### Use it
 
 - **Open in your browser:** https://jmazyar.github.io/Hafez/ (on a phone, choose *Add to Home Screen* or *Install app* to use it like an app).
-- **Offline copy:** download `Hafez-web.zip`, unzip it, and serve the folder with any static web server (for example `python3 -m http.server`).
