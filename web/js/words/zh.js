@@ -33,7 +33,7 @@ export default {
   loading: "正在打开…", failed: "无法打开此页面。请检查网络连接后重试。", retry: "重试", missing: "这个地址没有内容。",
   helpTitle: "安装应用",
   help: ["安卓（Chrome）：打开 ⋮ 菜单，选择“安装应用”或“添加到主屏幕”。", "iPhone 和 iPad（Safari）：点按“共享”，再点按“添加到主屏幕”。", "Windows、macOS 和 Linux（Chrome 或 Edge）：点击地址栏中的安装图标。"],
-  by: "制作：Javad Mazyar", text: "原文", dictionary: "词典", meanings: "诗占解读", pictures: "绘画", sponsor: "赞助", version: "版本",
+  by: "制作：Javad Mazyar", text: "原文", dictionary: "词典", meanings: "诗占解读", pictures: "绘画", sponsor: "赞助",
   textBy: `诗集原文取自 <a href="https://ganjoor.net/hafez">Ganjoor</a>。`,
   dictionaryBy: `穆罕默德·穆因的波斯语词典，<a href="https://huggingface.co/datasets/Maani/MoeinPersi-Fa">数据集</a>。词典中没有的词由本应用补充。`,
   meaningsBy: "由人工智能协助，根据每首诗为本应用编写并翻译。",

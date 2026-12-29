@@ -12,12 +12,10 @@ async function check(lang) {
   const page = await context.newPage(), problems = [];
   page.on("pageerror", (e) => problems.push(e.message));
   page.on("response", (r) => { if (r.status() >= 400) problems.push(`${r.status()} ${r.url()}`); });
-  let version = "";
   try {
     await page.goto(url);
     await page.waitForSelector("main h1");
     if (await page.locator("main h1").innerText() !== WORDS[lang].title) problems.push("the first page is in another language");
-    version = (await page.locator("#foot").innerText()).match(/\d+\.\d+\.\d+/)?.[0] ?? "no version";
     await page.goto(`${url}#/poem/g3`);
     await page.waitForSelector(".couplet");
     await page.goto(`${url}#/faal/g3`);
@@ -34,7 +32,7 @@ async function check(lang) {
     }
   } catch (error) { problems.push(error.message.split("\n")[0]); }
   await context.close();
-  console.log(lang, version, problems.length ? problems.join("; ") : "good");
+  console.log(lang, problems.length ? problems.join("; ") : "good");
   if (problems.length) process.exitCode = 1;
 }
 

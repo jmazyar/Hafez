@@ -33,7 +33,7 @@ export default {
   loading: "Opening…", failed: "This page could not be opened. Check the connection and try again.", retry: "Try again", missing: "There is nothing at this address.",
   helpTitle: "Install the app",
   help: ["Android (Chrome): open the ⋮ menu, then choose “Install app” or “Add to Home screen”.", "iPhone and iPad (Safari): tap Share, then “Add to Home Screen”.", "Windows, macOS and Linux (Chrome or Edge): click the install icon in the address bar."],
-  by: "Made by Javad Mazyar", text: "The text", dictionary: "Dictionary", meanings: "Readings of the faal", pictures: "Pictures", sponsor: "Sponsor", version: "Version",
+  by: "Made by Javad Mazyar", text: "The text", dictionary: "Dictionary", meanings: "Readings of the faal", pictures: "Pictures", sponsor: "Sponsor",
   textBy: `The Divan as it stands on <a href="https://ganjoor.net/hafez">Ganjoor</a>.`,
   dictionaryBy: `The Persian dictionary of Mohammad Moein, <a href="https://huggingface.co/datasets/Maani/MoeinPersi-Fa">data set</a>. Words that it lacks were added for this app.`,
   meaningsBy: "Written for this app from each ghazal, with the help of AI.",

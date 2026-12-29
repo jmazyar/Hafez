@@ -16,9 +16,9 @@ export function header({ lang, page }) {
 /** A credit whose details show when it is clicked. */
 const credit = (name, details) => `<details class="credit"><summary>${name}</summary><p>${details}</p></details>`;
 
-export function footer({ lang, version }) {
+export function footer({ lang }) {
   const t = WORDS[lang];
-  return `<span>${t.by}</span>${credit(t.text, t.textBy)}${credit(t.dictionary, t.dictionaryBy)}${credit(t.meanings, t.meaningsBy)}${credit(t.pictures, t.picturesBy)}<a href="${REPO}">GitHub</a><a href="https://github.com/sponsors/jmazyar">${t.sponsor}</a><span>${t.version} ${esc(version)}</span>`;
+  return `<span>${t.by}</span>${credit(t.text, t.textBy)}${credit(t.dictionary, t.dictionaryBy)}${credit(t.meanings, t.meaningsBy)}${credit(t.pictures, t.picturesBy)}<a href="${REPO}">GitHub</a><a href="https://github.com/sponsors/jmazyar">${t.sponsor}</a>`;
 }
 
 /** The title of a poem: its own, or what it is and its number. */

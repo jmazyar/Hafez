@@ -3,7 +3,6 @@
 // Addresses:  #/  #/divan  #/divan/r (a part)  #/poem/g12  #/poem/g12/3 (its couplet 3, from 0)
 //             #/faal  #/faal/g12 (this fortune)  #/search/words
 import { WORDS, RIGHT_TO_LEFT } from "./words.js";
-import { VERSION } from "./version.js";
 import { loadDivan, loadFaal, loadDictionary, loadMoein } from "./data.js";
 import { searchPoems, numberIn } from "./search.js";
 import { openBook, witness } from "./faal.js";
@@ -68,7 +67,7 @@ async function show({ keepPlace = false } = {}) {
   clearTimeout(waiting);
   if (mine !== turn) return;
   $("#top").innerHTML = views.header({ lang, page: tab });
-  $("#foot").innerHTML = views.footer({ lang, version: VERSION });
+  $("#foot").innerHTML = views.footer({ lang });
   main.innerHTML = html;
   views.fitVerses(main);
   // The first page also has its names in Persian and English, as search engines show them.

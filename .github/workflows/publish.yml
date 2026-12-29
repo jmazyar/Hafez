@@ -1,0 +1,126 @@
+name: Publish
+
+# Every push to main puts the app on GitHub Pages, if the tests pass.
+# (Needs Settings → Pages → Source: GitHub Actions, once.)
+# It can also be started by hand from the Actions tab, to take new README screenshots.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      screenshots:
+        description: Update the README screenshots
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# One at a time. Of several pushes that wait, only the newest is published.
+concurrency:
+  group: hafez-publish
+
+jobs:
+  # Tests of the Divan, the faal, the search and the offline files, and browser tests of the app.
+  # Nothing is published unless they pass. They run in Playwright's own image, which already
+  # has Chromium and everything it needs: nothing to download or install on each run.
+  test:
+    if: github.ref_name == github.event.repository.default_branch # GitHub Pages only accepts this one
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble # the same version as assets/package.json
+      options: --ipc=host
+    defaults:
+      run:
+        working-directory: assets
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install the test tools
+        run: npm ci
+      - name: Tests
+        run: npm test
+
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Prepare the offline files
+        run: |
+          # The number of this run is new each time: that is how saved copies of the app notice that there are new files.
+          sed -i "s/^const VERSION = \"dev\";/const VERSION = \"$GITHUB_RUN_ID\";/" web/sw.js
+          grep -q "\"$GITHUB_RUN_ID\"" web/sw.js
+          # The sum of every file, so that installed apps load only what has changed.
+          (cd web && find . -type f -printf '%P\n' | sort | xargs -d '\n' sha1sum |
+            jq -R -n '[inputs | {(.[42:]): .[:40]}] | add' > ../files.json && mv ../files.json .)
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: web/
+      - name: Put it online
+        id: pages
+        uses: actions/deploy-pages@v5
+
+  # Only when asked for: takes the README screenshots and commits them. (That commit starts no new run.)
+  take-screenshots:
+    needs: test
+    if: inputs.screenshots
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
+      options: --ipc=host
+    defaults:
+      run:
+        working-directory: assets
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install the test tools
+        run: npm ci
+      - name: Take the README screenshots
+        run: node tests/screenshots.mjs new-screenshots
+      - name: Keep the screenshots
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenshots
+          path: assets/new-screenshots # (in the checkout: a container sees runner.temp elsewhere)
+          retention-days: 14
+
+  screenshots:
+    needs: take-screenshots
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: screenshots
+          path: assets/screenshots
+      - name: Commit the screenshots
+        env:
+          ACTOR: ${{ github.actor }}
+          ACTOR_ID: ${{ github.actor_id }}
+        run: |
+          # Committed in the name of whoever started the run.
+          git config user.name "$ACTOR"
+          git config user.email "$ACTOR_ID+$ACTOR@users.noreply.github.com"
+          git add assets/screenshots
+          if git diff --cached --quiet; then echo "Screenshots unchanged."; exit 0; fi
+          git commit -m "Update screenshots"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

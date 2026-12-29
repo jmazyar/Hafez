@@ -33,7 +33,7 @@ export default {
   loading: "Кушода мешавад…", failed: "Ин саҳифа кушода нашуд. Пайвастро санҷед ва аз нав кӯшиш кунед.", retry: "Аз нав", missing: "Дар ин суроға чизе нест.",
   helpTitle: "Насби барнома",
   help: ["Android (Chrome): менюи ⋮-ро кушоед ва «Установить приложение» («Install app») ё «Добавить на главный экран» («Add to Home screen»)-ро интихоб кунед.", "iPhone ва iPad (Safari): «Поделиться» («Share») ва баъд «На экран „Домой“» («Add to Home Screen»)-ро пахш кунед.", "Windows, macOS ва Linux (Chrome ё Edge): нишонаи насбро дар сатри суроға пахш кунед."],
-  by: "Сохтаи Ҷавод Мозиёр", text: "Матн", dictionary: "Фарҳанг", meanings: "Таъбири фол", pictures: "Нигораҳо", sponsor: "Дастгирӣ", version: "Нусхаи",
+  by: "Сохтаи Ҷавод Мозиёр", text: "Матн", dictionary: "Фарҳанг", meanings: "Таъбири фол", pictures: "Нигораҳо", sponsor: "Дастгирӣ",
   textBy: `Матни Девон аз <a href="https://ganjoor.net/hafez">«Ганҷур»</a>.`,
   dictionaryBy: `Фарҳанги форсии Муҳаммад Муин, <a href="https://huggingface.co/datasets/Maani/MoeinPersi-Fa">маҷмӯаи маълумот</a>. Калимаҳое, ки дар он набуданд, барои ин барнома илова шудаанд.`,
   meaningsBy: "Таъбирҳо аз рӯйи ҳар ғазал барои ин барнома бо ёрии зеҳни сунъӣ навишта ва тарҷума шудаанд.",
