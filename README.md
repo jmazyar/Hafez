@@ -20,7 +20,7 @@ This app has all the poems of the Divan in the original Persian, on pages like t
 [![Visitors](https://hits.sh/github.com/jmazyar/Hafez.svg?label=visitors&color=1d2f7e)](https://hits.sh/github.com/jmazyar/Hafez/)
 
 <p align="center">
-  <a href="https://jmazyar.github.io/Hafez/"><img alt="Open in your browser" src="https://img.shields.io/badge/Open%20in%20your%20browser-1D2F7E?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
+  <a href="https://jmazyar.github.io/Hafez/"><img alt="Open in your browser" height="52" src="https://img.shields.io/badge/Open%20in%20your%20browser-1D2F7E?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
 </p>
 
 <p align="center">
