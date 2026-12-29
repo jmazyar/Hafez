@@ -67,13 +67,13 @@ test("a ghazal: two columns with the last couplet in the middle, and pages that 
   await page.waitForFunction(() => document.querySelector("h1").innerText === "غزل ۱");
 });
 
-test("the search page tells about the dictionary until something is searched", async () => {
+test("the search page tells about the dictionary, with words to try; the note folds after a search", async () => {
   await open("#/search", { lang: "en" });
-  assert.match(await page.locator(".about-moein").innerText(), /Mohammad Moein[\s\S]*36,000/);
-  await page.fill("#q", "رند");
-  await page.press("#q", "Enter");
+  assert.match(await page.locator(".moein").innerText(), /Mohammad Moein[\s\S]*36,000/);
+  await page.click('.moein a >> text="خرابات"');
   await page.waitForSelector("#explained .meaning");
-  assert.equal(await page.locator(".about-moein").count(), 0);
+  assert.equal(await page.inputValue("#q"), "خرابات");
+  assert.equal(await page.locator(".moein").getAttribute("open"), null);
 });
 
 test("a swipe goes to the next or the previous ghazal, in the direction of the language", async () => {
