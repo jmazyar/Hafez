@@ -21,25 +21,9 @@ This app has all the poems of the Divan in the original Persian, on pages like t
 </p>
 
 <p align="center">
-  <img src="assets/screenshots/poem.webp" width="720" alt="The first ghazal under a painted headpiece, its lines in clouds of paper on gold">
+  <img src="assets/screenshots/poem.webp" height="320" alt="The first ghazal under a painted headpiece, its lines in clouds of paper on gold">
+  <img src="assets/screenshots/faal.webp" height="320" alt="The faal: the closed book, waiting for a wish">
 </p>
-
-<details>
-<summary>More screenshots</summary>
-
-<p align="center">
-  <img src="assets/screenshots/phone.webp" height="420" alt="A ghazal on a phone">
-  <img src="assets/screenshots/phone-word.webp" height="420" alt="The meaning of a word, opened by tapping it">
-  <img src="assets/screenshots/phone-faal.webp" height="420" alt="The reading of a faal and its witness on a phone">
-  <br>
-  <img src="assets/screenshots/home.webp" width="720" alt="The first page: Hafez with a book in a garden at night">
-  <img src="assets/screenshots/faal.webp" width="720" alt="The closed book, waiting for a wish">
-  <img src="assets/screenshots/divan.webp" width="720" alt="The ghazals by the last letter of their rhyme">
-  <img src="assets/screenshots/search.webp" width="720" alt="A word in the Moein dictionary, and where it stands in the Divan">
-  <img src="assets/screenshots/faal-english.webp" width="720" alt="The faal in English">
-</p>
-
-</details>
 
 ## The Divan
 
