@@ -42,7 +42,7 @@ img { max-width: 100%; height: auto; }
 
 
 .hero { position: relative; background: #0f2273; }
-.hero > img { display: block; width: 100%; height: min(74vh, 58vw); object-fit: cover; object-position: 50% 45%; }
+.hero > img { display: block; width: 100%; height: min(74vh, 58vw); min-height: 470px; object-fit: cover; object-position: 50% 45%; }
 .hero-text { position: absolute; inset-block: 0; left: var(--side); width: 21%; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
 .hero-text .buttons { flex-direction: column; align-items: stretch; text-align: center; } .hero h1 { font-size: clamp(50px, 6.2vw, 92px); line-height: 1; font-weight: 800; color: #fff4d2; } .hero h1:lang(fa) { font-size: clamp(46px, 6vw, 88px); line-height: 1.9; }
 .hero p { margin: 0; font-size: clamp(17px, 1.5vw, 21px); }
@@ -153,4 +153,5 @@ dialog { border: 3px solid var(--gold); background: var(--paper); color: var(--i
 .moein { max-width: 760px; margin-top: 32px; padding: 14px 20px; background: #f8ecd0; border-block: 3px solid var(--gold); } .moein h2 { display: inline; } .moein summary { padding: 0; cursor: pointer; } .moein p { margin: 12px 0 0; } .moein a { margin-inline-end: 10px; }
 .meaning { max-width: 760px; margin: 20px 0; padding: 14px 20px; background: #f8ecd0; border: 1px solid var(--gold); }
 @media print { #meaning { display: none; } }
+@media (display-mode: standalone) { .hero [data-install], .offline { display: none; } } /* it is installed already */
 .more-words { margin-top: 10px; font-size: 16px; } .more-words summary { cursor: pointer; padding: 6px 0; } .more-words p { display: flex; flex-wrap: wrap; gap: 6px 18px; } .more-words a { font-size: 17px; padding: 4px 0; }

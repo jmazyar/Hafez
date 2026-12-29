@@ -60,7 +60,7 @@ export function home({ divan, lang }) {
   const first = divan.poems[0];
   return `<section class="hero"><img src="img/hero.webp" alt="${esc(t.heroAlt)}" width="1536" height="1024">
 <div class="hero-text"><h1>${t.title}</h1><p>${t.sub}</p><div class="buttons">
-<a class="button gold" href="#/faal">${t.takeFaal}</a><a class="button line-button" href="#/divan">${t.openDivan}</a></div></div></section>
+<a class="button gold" href="#/faal">${t.takeFaal}</a><a class="button line-button" href="#/divan">${t.openDivan}</a><button type="button" class="button line-button" data-install>${t.install}</button></div></div></section>
 <section class="opening"><h2>${t.opening}</h2>${folio({ title: bismillah, level: "p", dome: true, body: verses(first.lines, { closing: true, ids: false }) })}
 <p class="buttons middle"><a class="button red" href="#/poem/${divan.poems[1].id}">${t.goOn}</a></p></section>
 <section class="invite"><img src="img/cover.webp" alt="" width="1024" height="1536" loading="lazy"><div><h2>${t.faalTitle}</h2><p>${t.faalShort}</p><p class="buttons"><a class="button gold" href="#/faal">${t.takeFaal}</a></p></div></section>

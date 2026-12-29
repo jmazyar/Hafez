@@ -38,6 +38,7 @@ test("the first page shows the first ghazal, and leads to the parts of the Divan
   await open();
   assert.equal(await page.locator(".opening .couplet").count(), 7);
   assert.equal(await page.locator(".parts li").count(), 6);
+  assert.ok(await page.locator(".hero [data-install]").isVisible());
   await page.click('.parts a[href="#/divan/r"]');
   await page.waitForFunction(() => document.querySelectorAll(".firsts li").length === 42);
 });
