@@ -27,6 +27,7 @@ test("starts in Persian, right to left; English can be chosen and is remembered"
   await open("", { locale: "en-US" });
   assert.equal(await page.getAttribute("html", "dir"), "rtl");
   assert.equal(await page.locator(".hero h1").innerText(), "حافظ");
+  assert.equal(await page.title(), "دیوان حافظ · فال حافظ · Divan of Hafez"); // as in index.html
   await page.selectOption("#language", "en");
   await page.waitForSelector('html[dir="ltr"]');
   await page.reload();

@@ -71,7 +71,8 @@ async function show({ keepPlace = false } = {}) {
   $("#foot").innerHTML = views.footer({ lang, version: VERSION });
   main.innerHTML = html;
   views.fitVerses(main);
-  document.title = title === t.name ? t.name : `${title} · ${t.name}`;
+  // The first page also has its names in Persian and English, as search engines show them.
+  document.title = title === t.name ? [...new Set([t.name, t.faalTitle, WORDS.en.name])].join(" · ") : `${title} · ${t.name}`;
   if (shown !== undefined && !keepPlace) main.focus({ preventScroll: true });
   shown = page;
   after?.();
