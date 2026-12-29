@@ -115,9 +115,10 @@ ${folio({ title: t.yourFaal, body: verses(p.lines, { closing: true }) })}
 <p class="hint">${t.wordHint}</p><p class="buttons middle"><a class="button red" href="#/faal">${t.another}</a></p></article>`;
 }
 
+/** The search page; before a search it tells about the dictionary. */
 export function search({ lang, query }) {
   const t = WORDS[lang];
-  return `<section class="paper full"><h1>${t.searchTitle}</h1><form id="search" role="search"><label for="q">${t.searchLabel}</label><div class="search-row"><input id="q" type="search" dir="auto" autocomplete="off" value="${esc(query)}"><button class="button red">${t.searchGo}</button></div></form><div id="explained"></div><p id="status" role="status"></p><div id="results"></div></section>`;
+  return `<section class="paper full"><h1>${t.searchTitle}</h1><form id="search" role="search"><label for="q">${t.searchLabel}</label><div class="search-row"><input id="q" type="search" dir="auto" autocomplete="off" value="${esc(query)}"><button class="button red">${t.searchGo}</button></div></form><div id="explained"></div><p id="status" role="status"></p><div id="results"></div>${query ? "" : `<section class="meaning about-moein"><h2>${t.moeinTitle}</h2>${t.moeinText.map((p) => `<p>${p}</p>`).join("")}</section>`}</section>`;
 }
 
 export const results = (list, lang) => (list.length ? `<h2>${WORDS[lang].inDivan}</h2><ul class="found">${list.map((r) => `<li><a href="#/poem/${r.poem.id}/${r.line}"><small>${esc(titleOf(r.poem, lang))}</small><span class="hit" lang="fa" dir="rtl">${halves(r.text)}</span></a></li>`).join("")}</ul>` : "");

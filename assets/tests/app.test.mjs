@@ -67,6 +67,15 @@ test("a ghazal: two columns with the last couplet in the middle, and pages that 
   await page.waitForFunction(() => document.querySelector("h1").innerText === "غزل ۱");
 });
 
+test("the search page tells about the dictionary until something is searched", async () => {
+  await open("#/search", { lang: "en" });
+  assert.match(await page.locator(".about-moein").innerText(), /Mohammad Moein[\s\S]*36,000/);
+  await page.fill("#q", "رند");
+  await page.press("#q", "Enter");
+  await page.waitForSelector("#explained .meaning");
+  assert.equal(await page.locator(".about-moein").count(), 0);
+});
+
 test("a swipe goes to the next or the previous ghazal, in the direction of the language", async () => {
   await open("#/poem/g5", { lang: "fa", viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   const touch = await page.context().newCDPSession(page);
@@ -143,7 +152,7 @@ test("the faal in English has an English reading; only ghazals are fortunes", as
 for (const [lang, title, letters, dir] of [["tg", "Девони Ҳофиз", /[а-я]/, "ltr"], ["ar", "ديوان حافظ", /[ء-ي]/, "rtl"], ["ru", "Диван Хафиза", /[а-я]/, "ltr"], ["zh", "哈菲兹诗集", /[\u4e00-\u9fff]/, "ltr"]]) {
   test(`every page in ${lang}: its own words and direction, nothing over the side of a phone`, async () => {
     await open("", { lang, viewport: { width: 390, height: 844 } });
-    for (const hash of ["#/", "#/divan", "#/divan/a", "#/poem/a1", "#/poem/m1", "#/faal", "#/faal/g1", `#/search/${encodeURIComponent("دل")}`]) {
+    for (const hash of ["#/", "#/divan", "#/divan/a", "#/poem/a1", "#/poem/m1", "#/faal", "#/faal/g1", "#/search", `#/search/${encodeURIComponent("دل")}`]) {
       await go(hash);
       await page.waitForFunction((h) => (location.hash === h) && document.querySelector("main h1"), hash);
       await page.waitForTimeout(150);

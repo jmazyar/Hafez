@@ -25,6 +25,11 @@ export default {
   searchTitle: "Search and dictionary", searchLabel: "Persian words from a poem, or the number of a ghazal. You also see the meaning of a word in the complete Moein dictionary.", searchGo: "Search", searching: "Searching the Divan…",
   moreWords: (n) => (n === "1" ? "1 more word that begins like this" : `${n} more words that begin like this`),
   found: (n, more) => (n === "0" ? "Nothing found in the Divan. Try fewer words or another spelling." : `${n}${more ? "+" : ""} ${n === "1" ? "couplet" : "couplets"} found`), inDivan: "In the Divan", onlyPersian: "The poems are in Persian: type a Persian word, or the number of a ghazal.",
+  moeinTitle: "About the Moein dictionary",
+  moeinText: [
+    "The Moein dictionary (Farhang-e Moein) is one of the best-known dictionaries of Persian. It is the work of Mohammad Moein, a professor at the University of Tehran who also worked on the great Dehkhoda dictionary. It came out in Tehran between 1963 and 1973 in six volumes: four of words and two of names. Moein died in 1971, and Jafar Shahidi completed the work.",
+    "This app has about 36,000 of its entries, with the meanings in Persian. Type a Persian word to see its meaning and where it stands in the Divan.",
+  ],
   loading: "Opening…", failed: "This page could not be opened. Check the connection and try again.", retry: "Try again", missing: "There is nothing at this address.",
   helpTitle: "Install the app",
   help: ["Android (Chrome): open the ⋮ menu, then choose “Install app” or “Add to Home screen”.", "iPhone and iPad (Safari): tap Share, then “Add to Home Screen”.", "Windows, macOS and Linux (Chrome or Edge): click the install icon in the address bar."],

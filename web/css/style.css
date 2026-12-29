@@ -150,6 +150,6 @@ dialog { border: 3px solid var(--gold); background: var(--paper); color: var(--i
 .word-text p, .meaning p { margin: 4px 0; } .word-text .from, .meaning .from { font-size: 13px; margin-top: 10px; }
 .entry { margin: 0 0 10px; } .entry h3, .entry h3:lang(fa) { font: 700 19px/1.9 Vazirmatn, sans-serif; color: var(--red); } .entry small { font-weight: 400; font-size: 16px; color: var(--ink); }
 .entry ol { list-style: persian; margin: 0; padding-inline-start: 26px; } .entry li { margin: 2px 0; } .entry p, .entry li { font-size: 17px; line-height: 1.9; }
-.meaning { max-width: 760px; margin: 20px 0; padding: 14px 20px; background: #f8ecd0; border: 1px solid var(--gold); }
+.about-moein p { margin: 8px 0; } .meaning { max-width: 760px; margin: 20px 0; padding: 14px 20px; background: #f8ecd0; border: 1px solid var(--gold); }
 @media print { #meaning { display: none; } }
 .more-words { margin-top: 10px; font-size: 16px; } .more-words summary { cursor: pointer; padding: 6px 0; } .more-words p { display: flex; flex-wrap: wrap; gap: 6px 18px; } .more-words a { font-size: 17px; padding: 4px 0; }
