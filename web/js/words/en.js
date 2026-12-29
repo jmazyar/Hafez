@@ -22,7 +22,7 @@ export default {
   shahed: "The witness", shahedText: "The beginning of the next ghazal in the Divan, which bears witness to the faal (shahed):", readWhole: "Read this whole ghazal", another: "Another wish", share: "Share this faal", shareText: "My faal of Hafez",
   offTitle: "Take it with you", offText: "Install it once, and the Divan, the faal and the dictionary open without internet.",
   meaning: "Meaning", wordHint: "Tap a word to see its meaning in Persian.", aName: "This is the name of a person or a place.", noMeaning: "This word is not in the dictionary. It may be a name, an old form or an Arabic word.", findWord: "Find it in the Divan", fromMoein: "From the Moein dictionary", close: "Close",
-  searchTitle: "Search and dictionary", searchLabel: "Persian words from a poem, or the number of a ghazal. You also see the meaning of a word in the complete Moein dictionary.", searchGo: "Search", searching: "Searching the Divan…",
+  searchTitle: "Search and dictionary", searchLabel: "Persian words from a poem, or the number of a ghazal. You also see the meaning of a word in the complete Moein dictionary.", searchGo: "Search",
   moreWords: (n) => (n === "1" ? "1 more word that begins like this" : `${n} more words that begin like this`),
   found: (n, more) => (n === "0" ? "Nothing found in the Divan. Try fewer words or another spelling." : `${n}${more ? "+" : ""} ${n === "1" ? "couplet" : "couplets"} found`), inDivan: "In the Divan", onlyPersian: "The poems are in Persian: type a Persian word, or the number of a ghazal.",
   moeinTitle: "About the Moein dictionary",

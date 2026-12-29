@@ -22,7 +22,7 @@ export default {
   shahed: "见证", shahedText: "诗集中下一首诗的开头，用来印证这次诗占（波斯语称“沙赫德”）：", readWhole: "阅读这首诗全文", another: "再许一个心愿", share: "分享诗占", shareText: "我的哈菲兹诗占",
   offTitle: "随身携带", offText: "只需安装一次，没有网络也能打开诗集、诗占和词典。",
   meaning: "词义", wordHint: "点按诗中的词语，即可查看波斯文释义。", aName: "这是人名或地名。", noMeaning: "词典中没有这个词。它可能是名字、古老的词形或阿拉伯语词。", findWord: "在诗集中查找", fromMoein: "出自《穆因词典》", close: "关闭",
-  searchTitle: "搜索与词典", searchLabel: "输入诗中的波斯文词语，或加扎勒的编号。同时显示完整《穆因词典》中的释义。", searchGo: "搜索", searching: "正在搜索诗集…",
+  searchTitle: "搜索与词典", searchLabel: "输入诗中的波斯文词语，或加扎勒的编号。同时显示完整《穆因词典》中的释义。", searchGo: "搜索",
   moreWords: (n) => `另有 ${n} 个以此开头的词`,
   found: (n, more) => (n === "0" ? "诗集中没有找到。请减少词语，或换一种拼写。" : `找到${more ? "超过" : ""} ${n} 联诗句`), inDivan: "诗集中", onlyPersian: "诗歌为波斯文：请输入波斯文词语或加扎勒的编号。",
   moeinTitle: "关于《穆因词典》",
