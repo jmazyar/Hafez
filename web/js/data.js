@@ -1,8 +1,8 @@
 // data.js — the Divan of Hafez.
 //
-// data/divan.json       [{ id, poems: [{ id, fa, en, url, lines: [[half, half], …] }] }]: the parts of the Divan and their poems.
-//                         `fa` and `en` are titles, only for poems that have one; the others have their number. `url` is the page on Ganjoor.
-// data/faal.json        what a ghazal says as a fortune, written for this app: { poem id: { fa, en } }
+// data/divan.json       [{ id, poems: [{ id, fa, en, tg, ar, ru, zh, lines: [[half, half], …] }] }]: the parts of the Divan and their poems.
+//                         `fa`, `en`, `tg`, `ar`, `ru` and `zh` are titles, only for poems that have one; the others have their number. `url` is the page on Ganjoor.
+// data/faal.json        what a ghazal says as a fortune, written for this app: { poem id: { fa, en, tg, ar, ru, zh } }
 // data/dictionary.json  the meaning of the words of the Divan, in Persian (see dictionary.js)
 // data/moein.json       the complete Moein dictionary, for the search page
 //

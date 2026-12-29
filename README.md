@@ -13,7 +13,11 @@
 
 **Hafez of Shiraz** (14th century) is the great master of the Persian ghazal. Iranians call him the Tongue of the Unseen, and on Yalda night, at Nowruz or in times of doubt they open his Divan to ask for guidance.
 
-This app has all the poems of the Divan in the original Persian, on pages like those of an old illuminated manuscript, with the **faal** and the **Moein dictionary**. The interface is in Persian and English; the poems are not translated.
+This app has all the poems of the Divan in the original Persian, on pages like those of an old illuminated manuscript, with the **faal** and the **Moein dictionary**. The interface and the readings of the faal are in Persian, English, Tajik, Arabic, Russian and Chinese; the poems are not translated.
+
+[![Built with JavaScript](https://img.shields.io/badge/built%20with-JavaScript-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
+[![Installable web app](https://img.shields.io/badge/installable-PWA-5A0FC8?logo=pwa&logoColor=white)](https://web.dev/explore/progressive-web-apps)
+[![Visitors](https://hits.sh/github.com/jmazyar/Hafez.svg?label=visitors&color=1d2f7e)](https://hits.sh/github.com/jmazyar/Hafez/)
 
 <p align="center">
   <a href="https://jmazyar.github.io/Hafez/"><img alt="Open in your browser" src="https://img.shields.io/badge/Open%20in%20your%20browser-1D2F7E?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
@@ -56,12 +60,12 @@ Open [jmazyar.github.io/Hafez](https://jmazyar.github.io/Hafez/). Nothing else i
 - **iPhone and iPad (Safari):** **Share → Add to Home Screen**.
 - **Windows, macOS, Linux (Chrome or Edge):** the **نصب برنامه** (Install the app) button on the first page, or the install icon in the address bar.
 
-After the first visit the app also opens without internet (about 9 MB). To use it without GitHub Pages, download the [offline copy](https://github.com/jmazyar/Hafez/releases/latest/download/Hafez-web.zip), unzip it and serve the folder with any static web server, such as `python3 -m http.server`. A browser does not run the app's modules from a page opened as a plain file.
+After the first visit the app also opens without internet (about 10 MB). To use it without GitHub Pages, download the [offline copy](https://github.com/jmazyar/Hafez/releases/latest/download/Hafez-web.zip), unzip it and serve the folder with any static web server, such as `python3 -m http.server`. A browser does not run the app's modules from a page opened as a plain file.
 
 ## Sources
 
 - **Poems:** the Divan as it stands on [Ganjoor](https://ganjoor.net/hafez), with its vowel marks and punctuation. The old preface by the collector of the poems is left out, since it is not by Hafez.
-- **Readings of the faal:** written for this app with AI (Claude and OpenAI Codex). Corrections are welcome.
+- **Readings of the faal:** written for this app with AI (Claude and OpenAI Codex), in Persian and English, and translated into Tajik, Arabic, Russian and Chinese with AI. Corrections by native speakers are welcome.
 - **Dictionary:** the Persian dictionary of Mohammad Moein, from a [data set](https://huggingface.co/datasets/Maani/MoeinPersi-Fa) that its publisher marks as CC0. Small words, old forms, names and Arabic words that it lacks were added for this app.
 - **Pictures:** the illumination, the pictures and the icon were painted with AI (OpenAI Codex) in the manner of old Persian manuscripts.
 - **Fonts:** Alegreya, Alegreya Sans, Noto Nastaliq Urdu and Vazirmatn, under the [SIL Open Font License](web/fonts/OFL.txt).

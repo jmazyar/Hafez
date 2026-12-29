@@ -81,6 +81,9 @@ export function explainWordsIn(root, panel, language) {
     if (hidden > 0) scrollBy({ top: hidden, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   });
   panel.addEventListener("click", (event) => { if (event.target.closest("[data-close]")) close(); });
+  document.addEventListener("click", (event) => { // outside the panel (a click on the Persian text is handled above)
+    if (panel.open && !panel.contains(event.target) && !event.target.closest(".persian") && getSelection().isCollapsed) close();
+  });
   addEventListener("keydown", (event) => { if (event.key === "Escape" && panel.open) close(); });
   return close;
 }

@@ -9,7 +9,11 @@
 html { background: var(--night); -webkit-text-size-adjust: 100%; }
 body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--night); color: var(--light); font: 18px/1.6 var(--ui); }
 html[lang="fa"] body, [lang="fa"] { font-family: Vazirmatn, sans-serif; }
-[lang="en"] { font-family: var(--ui); }
+[lang="en"], [lang="ru"], [lang="tg"] { font-family: var(--ui); }
+html[lang="ar"] { --ui: Vazirmatn, sans-serif; --title: Vazirmatn, sans-serif; }
+html[lang="ar"] body { font-family: var(--ui); } :lang(ar):is(h1, h2, h3) { line-height: 1.6; } .hero h1:lang(ar) { line-height: 1.5; }
+:lang(zh) { --ui: "Alegreya Sans", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif; --title: Alegreya, "Songti SC", "Noto Serif CJK SC", "Noto Serif SC", SimSun, serif; } /* the reader's own Chinese fonts */
+html[lang="zh"] body { font-family: var(--ui); }
 main { flex: 1; display: flex; flex-direction: column; outline: 0; }
 a { color: inherit; text-underline-offset: .18em; }
 :focus-visible { outline: 3px solid #f0a92c; outline-offset: 3px; }
@@ -87,7 +91,7 @@ img { max-width: 100%; height: auto; }
 
 /* The faal. */
 .faal { flex: 1; background: radial-gradient(circle at 50% 40%, #243a96, var(--night) 75%); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 36px clamp(32px, 7vw, 110px); padding: 40px var(--side) 56px; }
-.faal-text { flex: 0 1 33em; } .faal h1 { color: #f6d987; } .steps { padding-inline-start: 1.300em; font-size: 20px; } .steps:lang(fa), :lang(fa) .steps { list-style: persian; font-size: 18px; } .steps li { margin: 6px 0; }
+.faal-text { flex: 0 1 33em; } .faal h1 { color: #f6d987; } .steps { padding-inline-start: 1.300em; font-size: 20px; } .steps:lang(fa), :lang(fa) .steps { list-style: persian; font-size: 18px; } .steps:lang(ar) { list-style: arabic-indic; font-size: 18px; } .steps li { margin: 6px 0; }
 .faal blockquote { margin: 10px 0 12px; padding: 12px 20px; border-block: 1px solid var(--gold); font: 21px/2.3 var(--nastaliq); text-align: center; color: #fff1c9; } .vow { margin: 0 0 12px; font: italic 18px/1.5 Alegreya, serif; }
 .book { position: relative; width: min(330px, 70vw); aspect-ratio: 2 / 3; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; perspective: 1500px; margin-bottom: 58px; }
 .book img { position: absolute; inset: 0; width: 100%; height: 100%; box-shadow: 0 14px 40px #000a; transform-origin: 100% 50%; transition: transform 1.100s cubic-bezier(.5, 0, .3, 1); backface-visibility: hidden; }
@@ -95,7 +99,7 @@ img { max-width: 100%; height: auto; }
 .book b { position: absolute; inset: calc(100% + 14px) -30px auto; font-size: 20px; color: #f6d987; text-decoration: underline; text-underline-offset: .3em; }
 .book:hover img { transform: rotateY(9deg); } .book.open img { transform: rotateY(115deg); }
 .says, .shahed { max-width: 760px !important; margin-top: 30px; text-align: center; } .says h2, .shahed h2 { font-size: 25px; color: var(--red); } .shahed .verses { text-align: start; margin-block: 12px; }
-.says p { margin: 6px 0; font: 23px/1.5 var(--title); } :lang(fa) .says p { font: 20px/2.1 Vazirmatn, sans-serif; } .says small { font-size: 15px; }
+.says p { margin: 6px 0; font: 23px/1.5 var(--title); } :lang(fa) .says p { font: 20px/2.1 Vazirmatn, sans-serif; } :lang(zh) .says p { font-size: 21px; line-height: 1.8; } :lang(ar) .says p { font-size: 20px; line-height: 2; } .vow:not(:lang(en)) { font-family: var(--title); font-style: normal; } .says small { font-size: 15px; }
 
 /* The list of poems. */
 .filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 18px; }

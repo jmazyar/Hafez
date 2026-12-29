@@ -37,5 +37,5 @@ export function searchPoems(poems, query) {
 /** The number in a query such as "12" or "غزل ۱۲", or nothing. */
 export function numberIn(query) {
   const digits = query.replace(/[۰-۹]/g, (d) => d.charCodeAt(0) - 0x6f0).replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 0x660);
-  return Number(/^\s*(?:غزل|ghazal)?\s*(\d{1,3})\s*$/i.exec(digits)?.[1]) || undefined;
+  return Number(/^\s*(?:غزل|ghazal|الغزلية|ғазали?|газель|加扎勒)?\s*(\d{1,3})\s*$/i.exec(digits)?.[1]) || undefined;
 }

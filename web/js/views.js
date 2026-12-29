@@ -90,7 +90,7 @@ const turn = ({ before, after, lang }) => `<nav class="turn">${before ? `<a clas
 export function poem({ divan: { poems, at, parts }, poem: p, lang }) {
   const t = WORDS[lang];
   const i = at.get(p.id);
-  return `<article class="page"><div class="tools"><a href="#/divan/${p.part}">${t.parts[p.part]}</a><button type="button" data-copy="${p.id}">${t.copy}</button><a href="${esc(`https://ganjoor.net${p.url}`)}" rel="noopener">${t.ganjoor}</a></div>
+  return `<article class="page"><div class="tools"><a href="#/divan/${p.part}">${t.parts[p.part]}</a></div>
 ${folio({ title: esc(titleOf(p, lang)), dome: p === parts.find((x) => x.id === p.part).poems[0], body: verses(p.lines, { closing: p.part === "g", refrains: p.refrains }) })}${p.about ? `<p class="about" lang="fa" dir="rtl">${esc(p.about)}</p>` : ""}
 <p class="hint">${t.wordHint}</p>
 ${turn({ before: poems[i - 1], after: poems[i + 1], lang })}<p class="hint swipe-hint">${t.swipe}</p></article>`;

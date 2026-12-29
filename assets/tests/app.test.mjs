@@ -71,8 +71,10 @@ for (const width of [390, 800, 1280]) {
   test(`no verse is broken or cut, and nothing hangs over the side: ${width} pixels`, async () => {
     await open("#/poem/g43", { viewport: { width, height: 900 } });
     for (const id of ["g43", "g374", "q1", "m2", "a45", "r1"]) {
+      await go("#/divan"); // no couplets there, so the next ones are those of this poem
+      await page.waitForSelector(".letters");
       await go(`#/poem/${id}`);
-      await page.waitForSelector(`[data-copy="${id}"]`);
+      await page.waitForSelector(".couplet");
       await page.waitForTimeout(150); // the verses are measured
       const broken = await page.evaluate(() => [...document.querySelectorAll(".couplet > span")].filter((e) => {
         const r = document.createRange(); r.selectNodeContents(e);
@@ -117,7 +119,25 @@ test("the faal in English has an English reading; only ghazals are fortunes", as
   await page.waitForFunction(() => /nothing at this address/.test(document.querySelector("main").innerText));
 });
 
-test("a click on a word shows its meaning; Escape closes it", async () => {
+for (const [lang, title, letters, dir] of [["tg", "Девони Ҳофиз", /[а-я]/, "ltr"], ["ar", "ديوان حافظ", /[ء-ي]/, "rtl"], ["ru", "Диван Хафиза", /[а-я]/, "ltr"], ["zh", "哈菲兹诗集", /[\u4e00-\u9fff]/, "ltr"]]) {
+  test(`every page in ${lang}: its own words and direction, nothing over the side of a phone`, async () => {
+    await open("", { lang, viewport: { width: 390, height: 844 } });
+    for (const hash of ["#/", "#/divan", "#/divan/a", "#/poem/a1", "#/poem/m1", "#/faal", "#/faal/g1", `#/search/${encodeURIComponent("دل")}`]) {
+      await go(hash);
+      await page.waitForFunction((h) => (location.hash === h) && document.querySelector("main h1"), hash);
+      await page.waitForTimeout(150);
+      assert.deepEqual(await page.evaluate(() => [document.documentElement.lang, document.documentElement.dir]), [lang, dir]);
+      assert.match(await page.title(), new RegExp(title));
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), hash);
+      assert.ok(!/undefined|\bNaN\b/.test(await page.locator("body").innerText()), hash);
+    }
+    await go("#/faal/g1");
+    await page.waitForSelector(".says p");
+    assert.match(await page.locator(".says p").innerText(), letters);
+  });
+}
+
+test("a click on a word shows its meaning; Escape or a click outside closes it", async () => {
   await open("#/poem/g2");
   await page.waitForTimeout(200);
   const at = await page.locator("#p1 span").first().evaluate((e) => { // دلم ز صومعه بگرفت
@@ -128,8 +148,16 @@ test("a click on a word shows its meaning; Escape closes it", async () => {
   await page.mouse.click(...at);
   await page.waitForSelector("#meaning[open]");
   assert.match(await page.locator("#meaning").innerText(), /صومعه[\s\S]*عبادتگاه/);
+  await page.locator("#meaning .word-text").click(); // inside: it stays open
+  assert.ok(await page.locator("#meaning").isVisible());
   await page.keyboard.press("Escape");
   await page.waitForSelector("#meaning", { state: "hidden" });
+  for (const outside of [[5, 300], [640, 20]]) { // beside the page, and in the header
+    await page.mouse.click(...at);
+    await page.waitForSelector("#meaning[open]");
+    await page.mouse.click(...outside);
+    await page.waitForSelector("#meaning", { state: "hidden" });
+  }
 });
 
 test("the search finds couplets, meanings and numbers, and marks the couplet", async () => {
@@ -144,11 +172,12 @@ test("the search finds couplets, meanings and numbers, and marks the couplet", a
   await page.waitForSelector('#results a[href="#/poem/g255/0"]');
 });
 
-test("a poem can be copied; a wrong address says so", async () => {
-  await open("#/poem/g1", { permissions: ["clipboard-read", "clipboard-write"] });
-  await page.click("[data-copy]");
-  await page.waitForFunction(() => document.querySelector("[data-copy]").textContent === "رونوشت برداشته شد");
-  assert.equal((await page.evaluate(() => navigator.clipboard.readText())).split("\n\n").length, 7);
+test("a faal can be shared, copied where the browser has no share menu; a wrong address says so", async () => {
+  await open("#/faal/g1", { permissions: ["clipboard-read", "clipboard-write"] });
+  await page.evaluate(() => Object.defineProperty(navigator, "share", { value: undefined }));
+  await page.click("[data-share]");
+  await page.waitForFunction(() => document.querySelector("[data-share]").textContent === "رونوشت برداشته شد");
+  assert.equal((await page.evaluate(() => navigator.clipboard.readText())).split("\n\n").length, 9);
   await go("#/poem/g999");
   await page.waitForFunction(() => /چیزی نیست/.test(document.querySelector("main").innerText));
 });

@@ -13,7 +13,7 @@ python3 export.py            # web/data/divan.json and faal.json
 python3 dictionary.py        # web/data/dictionary.json and moein.json; with --missing it lists the words without a meaning
 ```
 
-- `src/faal/` has the reading of every ghazal for the faal, in Persian and English. After a change, run `export.py`.
+- `src/faal/` has the reading of every ghazal for the faal, in Persian, English, Tajik, Arabic, Russian and Chinese. After a change, run `export.py`.
 - `src/glossary.txt`, `src/entries.txt` and `src/names.txt` have the words and names that the Moein dictionary lacks, and say which of its entries fit. After a change, run `dictionary.py`.
 
 ## Pictures (`paintings/`)

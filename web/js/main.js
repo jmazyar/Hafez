@@ -2,7 +2,7 @@
 //
 // Addresses:  #/  #/divan  #/divan/r (a part)  #/poem/g12  #/poem/g12/3 (its couplet 3, from 0)
 //             #/faal  #/faal/g12 (this fortune)  #/search/words
-import { WORDS } from "./words.js";
+import { WORDS, RIGHT_TO_LEFT } from "./words.js";
 import { VERSION } from "./version.js";
 import { loadDivan, loadFaal, loadDictionary, loadMoein } from "./data.js";
 import { searchPoems, numberIn } from "./search.js";
@@ -42,7 +42,7 @@ async function show({ keepPlace = false } = {}) {
   const { lang } = state;
   const t = WORDS[lang];
   document.documentElement.lang = lang;
-  document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+  document.documentElement.dir = RIGHT_TO_LEFT.includes(lang) ? "rtl" : "ltr";
   $("#skip").textContent = t.skip;
   const typed = keepPlace && $("#q")?.value;
   const waiting = setTimeout(() => { if (mine === turn && !keepPlace) main.innerHTML = views.message(t.loading); }, 250);
@@ -146,15 +146,14 @@ document.addEventListener("click", async (event) => {
   for (const open of document.querySelectorAll(".credit[open]")) if (!open.contains(event.target)) open.open = false;
   if (!button) return;
   if (button.id === "skip") { event.preventDefault(); main.focus(); main.scrollIntoView(); return; }
-  const { letter, copy: poemId, share } = button.dataset;
+  const { letter, share } = button.dataset;
   if (letter) {
     const heading = $(`#letter-${letter} h2`);
     heading.focus({ preventScroll: true });
     heading.scrollIntoView();
-  } else if (poemId || share) {
+  } else if (share) {
     const { poems, at } = await loadDivan();
-    const poem = poems[at.get(poemId ?? share)];
-    if (poemId) { copy(button, asText(poem)); return; }
+    const poem = poems[at.get(share)];
     const title = WORDS[state.lang].shareText, text = `${title}\n\n${asText(poem)}`;
     if (navigator.share) navigator.share({ title, text, url: location.href }).catch(() => { /* the reader changed their mind */ });
     else copy(button, `${text}\n\n${location.href}`);

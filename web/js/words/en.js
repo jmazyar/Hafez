@@ -9,11 +9,11 @@ export default {
   parts: { g: "Ghazals", q: "Qasidas", m: "Masnavis", t: "Short pieces", r: "Quatrains", a: "Attributed poems" },
   one: { g: "Ghazal", q: "Qasida", m: "Masnavi", t: "Piece", r: "Quatrain", a: "Attributed poem" },
   partText: {
-    g: "The heart of the Divan: short poems of love, wine and freedom of spirit. The faal is taken from these.", q: "Longer poems, most of them in praise of the great men of his time.", m: "The Wild Deer, the Book of the Cupbearer and other pieces, where each couplet has a rhyme of its own.",
+    g: "The heart of the Divan: short poems of love, wine and freedom of spirit. The faal is taken from these.", q: "Longer poems, most of them in praise of the great men of his time.", m: "The Wild Deer and the Book of the Cupbearer, where each couplet has a rhyme of its own.",
     t: "Short poems on one thought, an event, or the death of someone.", r: "Poems of four half-lines.", a: "Poems that were ascribed to Hafez, though it is not certain that they are his.",
   },
   byRhyme: "In the order of the last letter of the rhyme, as in the old divans. Choose a letter:",
-  prev: "Previous", next: "Next", swipe: "Swipe left or right to turn the page.", copy: "Copy the poem", copied: "Copied", ganjoor: "On Ganjoor",
+  prev: "Previous", next: "Next", swipe: "Swipe left or right to turn the page.", copied: "Copied",
   faalTitle: "The faal of Hafez", faalShort: "On Yalda night, at Nowruz, or whenever the heart cannot decide, Iranians make a wish and open the Divan of Hafez.",
   faalText: "On Yalda night, at Nowruz and in times of doubt, Iranians ask Hafez for guidance. They call him the Tongue of the Unseen.",
   faalSteps: ["Close your eyes and think of your wish or question. Do not tell it to anyone.", "If you like, say a prayer for the soul of Hafez, and speak to him:", "Open the book."],

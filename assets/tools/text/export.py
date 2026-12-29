@@ -2,7 +2,7 @@
 
     python3 export.py          (after fetch.py; then run dictionary.py)
 
-src/faal/*.json   what each ghazal says as a fortune: { "g1": { "fa": …, "en": … }, … }
+src/faal/*.json   what each ghazal says as a fortune: { "g1": { "fa": …, "en": …, "tg": …, "ar": …, "ru": …, "zh": … }, … }
 """
 import json
 import re
@@ -14,8 +14,8 @@ DATA = HERE / "../../../web/data"
 # Ganjoor's name of a part -> its letter in this app, in the order in which they are shown.
 PARTS = {"غزلیات": "g", "قصاید": "q", "حافظ": "m", "قطعات": "t", "رباعیات": "r", "اشعار منتسب": "a"}
 TITLES = {
-    "مثنوی (الا ای آهوی وحشی)": ("الا ای آهوی وحشی", "The Wild Deer"),
-    "ساقی‌نامه": ("ساقی‌نامه", "The Book of the Cupbearer"),
+    "مثنوی (الا ای آهوی وحشی)": ("الا ای آهوی وحشی", "The Wild Deer", "Оҳуи ваҳшӣ", "الغزال الشارد", "Дикая лань", "野鹿"),
+    "ساقی‌نامه": ("ساقی‌نامه", "The Book of the Cupbearer", "Соқинома", "كتاب الساقي", "Книга виночерпия", "斟酒人之书"),
 }
 PREFACE = "مقدّمهٔ جمع‌آورندهٔ دیوان حافظ"  # not by Hafez, but by the man who collected his poems
 
@@ -31,10 +31,9 @@ def poem(p, letter, number):
     out = {"id": f"{letter}{number}"}
     name, _, about = p["title"].partition(" - ")
     if name in TITLES:
-        out["fa"], out["en"] = TITLES[name]
+        out.update(zip(("fa", "en", "tg", "ar", "ru", "zh"), TITLES[name]))
     if about.strip():
         out["about"] = re.sub("^قصیدهٔ در", "در", about.strip())  # what Ganjoor says of the poem
-    out["url"] = p["url"]
     lines, refrains, half = [], [], None
     for v in p["verses"]:
         at, text = v["versePosition"], tidy(v["text"])

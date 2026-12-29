@@ -9,6 +9,7 @@ import { openBook, witness } from "../../web/js/faal.js";
 import { lookUp, lookUpComplete } from "../../web/js/dictionary.js";
 
 const json = (path) => JSON.parse(readFileSync(new URL(path, new URL("../../web/", import.meta.url)), "utf8"));
+const LANGS = ["fa", "en", "tg", "ar", "ru", "zh"];
 const parts = json("data/divan.json");
 const poems = parts.flatMap((p) => p.poems);
 const ghazals = parts[0].poems;
@@ -21,7 +22,6 @@ test("every part of the Divan is there", () => {
 
 test("every couplet has two halves in clean Persian letters", () => {
   for (const p of poems) {
-    assert.match(p.url, /^\/hafez\//);
     for (const line of p.lines) {
       assert.equal(line.length, 2, p.id);
       for (const half of line) assert.match(half, /^[\u0600-\u06ff\u200c «»!():.[\]]+$/, `${p.id}: ${half}`);
@@ -43,15 +43,21 @@ test("the letters of the rhyme come in the order of the alphabet", () => {
   assert.equal([...new Set(ghazals.map(rhyme))].join(""), "ابتثجحخدرزسشعغفقکلمنوهی");
 });
 
-test("every ghazal has a reading of its own in both languages", () => {
+test("every ghazal has a reading of its own in every language", () => {
   const faal = json("data/faal.json");
   assert.deepEqual(Object.keys(faal), ghazals.map((g) => g.id));
   for (const [id, says] of Object.entries(faal)) {
     assert.match(says.fa, /^[\u0600-\u06ff\u200c\s«».():؛]+$/, id);
     assert.ok(!/[\u0600-\u06ff]/.test(says.en) && says.en.length > 80 && says.fa.length > 80, id);
+    assert.deepEqual(Object.keys(says), LANGS, id);
+    assert.match(says.tg, /^[А-ЯЁа-яёӢӣӮӯҒғҚқҲҳҶҷ\s«»—–.,:;?…-]{70,520}$/, id);
+    assert.doesNotMatch(says.tg, /[цщыь]/i, id);
+    assert.match(says.ar, /^[\u0621-\u063a\u0641-\u0652\s«»—–.،؛؟:…]{60,450}$/, id);
+    assert.match(says.ru, /^[А-Яа-яЁё\s«»„“—–.,:;?…-]{70,520}$/, id);
+    assert.match(says.zh, /^[\u4e00-\u9fff，。；：“”‘’、？《》…—·]{35,220}$/, id);
     assert.ok(says.fa.length < 420 && says.en.length < 460, `${id} is long`);
   }
-  for (const lang of ["fa", "en"]) assert.equal(new Set(Object.values(faal).map((s) => s[lang])).size, 495);
+  for (const lang of LANGS) assert.equal(new Set(Object.values(faal).map((s) => s[lang])).size, 495);
 });
 
 test("the faal opens any ghazal, evenly, and never the one before again", () => {
@@ -68,9 +74,10 @@ test("the witness is the next ghazal, and the first one after the last", () => {
   assert.equal(witness(ghazals, ghazals[494]).id, "g1");
 });
 
-test("both languages have every word of the interface", () => {
+test("every language has every word of the interface", () => {
   const keys = (o, at = "") => Object.entries(o).flatMap(([k, v]) => (v && typeof v === "object" && !Array.isArray(v) ? keys(v, `${at}${k}.`) : [at + k])).sort();
-  assert.deepEqual(keys(WORDS.fa), keys(WORDS.en));
+  assert.deepEqual(Object.keys(WORDS), LANGS);
+  for (const lang of LANGS) assert.deepEqual(keys(WORDS[lang]), keys(WORDS.en), lang);
   for (const p of parts) for (const t of Object.values(WORDS)) assert.ok(t.parts[p.id] && t.one[p.id] && t.partText[p.id]);
 });
 
@@ -93,4 +100,9 @@ test("the complete Moein dictionary is there", () => {
   const moein = json("data/moein.json");
   assert.ok(moein.length > 35000);
   assert.ok(lookUpComplete(moein, "درویش", lookUp(dictionary, "درویش")).words.length);
+});
+
+test("Russian and Chinese put numbers into words correctly", () => {
+  assert.deepEqual(["1", "2", "5", "11", "21", "112"].map((n) => WORDS.ru.found(n, false).split(" ").at(-1)), ["бейт", "бейта", "бейтов", "бейтов", "бейт", "бейтов"]);
+  assert.match(WORDS.zh.found("3", false), /^找到 3 联/);
 });

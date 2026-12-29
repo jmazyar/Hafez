@@ -27,7 +27,7 @@ test("a number finds a ghazal, in the digits of each language", () => {
   assert.equal(numberIn("۱۲"), 12);
   assert.equal(numberIn(" 255 "), 255);
   assert.equal(numberIn("غزل ۳"), 3);
-  assert.equal(numberIn("ghazal 3"), 3);
+  for (const typed of ["ghazal 3", "Ғазали 3", "الغزلية ٣", "Газель 3", "加扎勒 3"]) assert.equal(numberIn(typed), 3);
   assert.equal(numberIn("دل"), undefined);
   assert.equal(numberIn("0"), undefined);
 });
