@@ -65,12 +65,12 @@ After the first visit the app also opens without internet (about 10 MB).
 ## Sources
 
 - **Poems:** the Divan as it stands on [Ganjoor](https://ganjoor.net/hafez), with its vowel marks and punctuation. The old preface by the collector of the poems is left out, since it is not by Hafez.
-- **Readings of the faal:** written for this app with AI (Claude and OpenAI Codex), in Persian and English, and translated into Tajik, Arabic, Russian and Chinese with AI. Corrections by native speakers are welcome.
+- **Readings of the faal:** written for this app with AI (Claude and OpenAI Codex), in Persian and English, and translated into Tajik, Arabic, Russian and Chinese with AI.
 - **Dictionary:** the Persian dictionary of Mohammad Moein, from a [data set](https://huggingface.co/datasets/Maani/MoeinPersi-Fa) that its publisher marks as CC0. Small words, old forms, names and Arabic words that it lacks were added for this app.
 - **Pictures:** the illumination, the pictures and the icon were painted with AI (OpenAI Codex) in the manner of old Persian manuscripts.
 - **Fonts:** Alegreya, Alegreya Sans, Noto Nastaliq Urdu and Vazirmatn, under the [SIL Open Font License](web/fonts/OFL.txt).
 
-Found a mistake? Please [open an issue](https://github.com/jmazyar/Hafez/issues). Sister apps: [Saadi](https://github.com/jmazyar/Saadi) and the [Shahnameh](https://github.com/jmazyar/Shahnameh).
+Sister apps: [Saadi](https://github.com/jmazyar/Saadi) and the [Shahnameh](https://github.com/jmazyar/Shahnameh).
 
 ## Support
 
