@@ -71,6 +71,30 @@ jobs:
         id: pages
         uses: actions/deploy-pages@v5
 
+  # Once the new version is online: removes the earlier ones from the list of deployments on GitHub.
+  # (That list is only a record: the site itself is always the newest.)
+  delete-earlier-deployments:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      deployments: write
+    steps:
+      - name: Delete the earlier deployments
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          list="repos/$GITHUB_REPOSITORY/deployments"
+          all=$(gh api --paginate "$list?environment=github-pages&per_page=100" --jq '.[] | "\(.id) \(.sha)"' | sort -rn)
+          read -r newest sha <<< "$all"
+          # The newest must be the one of this run; otherwise nothing is deleted.
+          [ "$sha" = "$GITHUB_SHA" ] || { echo "The newest deployment ($newest) is not from this run."; exit 1; }
+          for id in $(tail -n +2 <<< "$all" | cut -d ' ' -f 1); do
+            gh api --silent "$list/$id/statuses" -f state=inactive # GitHub deletes only inactive ones
+            gh api --silent -X DELETE "$list/$id"
+            echo "Deleted $id"
+          done
+
   # Only when asked for: takes the README screenshots and commits them. (That commit starts no new run.)
   take-screenshots:
     needs: test
