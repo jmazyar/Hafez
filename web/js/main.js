@@ -184,20 +184,19 @@ function install() {
     prompt.prompt();
     return;
   }
-  showInstallHelp(state.lang);
+  showInstallHelp();
 }
-function showInstallHelp(lang) {
+function showInstallHelp() {
   const dialog = $("#install-help");
-  Object.assign(dialog, { lang, dir: RIGHT_TO_LEFT.includes(lang) ? "rtl" : "ltr", innerHTML: views.installHelp(lang, Boolean(installPrompt)) });
+  dialog.innerHTML = views.installHelp(state.lang, Boolean(installPrompt));
   if (!dialog.open) dialog.showModal();
 }
 /** The address #/install, for links from elsewhere: the first page with the way to install the app.
-    A browser lets only a click inside the app install it. Someone new here reads this in the language of the browser. */
+    A browser lets only a click inside the app install it. */
 function followInstallLink() {
   if (route().page !== "install") return;
   history.replaceState(null, "", "#/");
-  const own = navigator.language.slice(0, 2);
-  showInstallHelp(saved.get("lang") ? state.lang : Object.hasOwn(WORDS, own) ? own : "en");
+  showInstallHelp();
 }
 addEventListener("beforeinstallprompt", (event) => {
   event.preventDefault();

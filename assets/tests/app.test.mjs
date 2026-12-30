@@ -214,10 +214,10 @@ test("a faal can be shared, copied where the browser has no share menu; a wrong 
   await page.waitForFunction(() => /چیزی نیست/.test(document.querySelector("main").innerText));
 });
 
-test("the install link opens the way to install, in the language of the browser, and a button when the browser can do it", async () => {
+test("the install link opens the way to install, in Persian for someone new, and a button when the browser can do it", async () => {
   await open("#/install", { locale: "ru-RU" });
   const dialog = page.locator("#install-help[open]"), button = dialog.locator("[data-install]");
-  assert.match(await dialog.innerText(), /Установить приложение/);
+  assert.match(await dialog.innerText(), /نصب برنامه/);
   assert.equal(await page.evaluate(() => location.hash), "#/");
   await page.evaluate(() => {
     globalThis.asked = 0;

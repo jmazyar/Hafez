@@ -54,7 +54,7 @@ Tap any word of a poem to see its meaning in Persian. The search page looks word
 
 ## Open it
 
-Open [jmazyar.github.io/Hafez](https://jmazyar.github.io/Hafez/); on a phone, swipe to turn the pages. To keep it like an app, with its own icon and offline use, [open the install page](https://jmazyar.github.io/Hafez/#/install) and tap **Install the app**. If your browser does not show that button:
+Open [jmazyar.github.io/Hafez](https://jmazyar.github.io/Hafez/); on a phone, swipe to turn the pages. To keep it like an app, with its own icon and offline use, [open the install page](https://jmazyar.github.io/Hafez/#/install) and tap **نصب برنامه** (Install the app). If your browser does not show that button:
 
 - **Android (Chrome):** menu **⋮ → Install app** or **Add to Home screen**.
 - **iPhone and iPad (Safari):** **Share → Add to Home Screen**.
