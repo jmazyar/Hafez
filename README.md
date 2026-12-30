@@ -21,6 +21,7 @@ This app has all the poems of the Divan in the original Persian, on pages like t
 
 <p align="center">
   <a href="https://jmazyar.github.io/Hafez/"><img alt="Open in your browser" height="52" src="https://img.shields.io/badge/Open%20in%20your%20browser-1D2F7E?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
+  <a href="https://jmazyar.github.io/Hafez/#/install"><img alt="Install the app" height="52" src="https://img.shields.io/badge/Install%20the%20app-7C2320?style=for-the-badge&logo=pwa&logoColor=white"></a>
 </p>
 
 <p align="center">
@@ -53,11 +54,11 @@ Tap any word of a poem to see its meaning in Persian. The search page looks word
 
 ## Open it
 
-Open [jmazyar.github.io/Hafez](https://jmazyar.github.io/Hafez/); on a phone, swipe to turn the pages. To keep it like an app, with its own icon and offline use:
+Open [jmazyar.github.io/Hafez](https://jmazyar.github.io/Hafez/); on a phone, swipe to turn the pages. To keep it like an app, with its own icon and offline use, [open the install page](https://jmazyar.github.io/Hafez/#/install) and tap **Install the app**. If your browser does not show that button:
 
 - **Android (Chrome):** menu **⋮ → Install app** or **Add to Home screen**.
 - **iPhone and iPad (Safari):** **Share → Add to Home Screen**.
-- **Windows, macOS, Linux (Chrome or Edge):** the **نصب برنامه** (Install the app) button on the first page, or the install icon in the address bar.
+- **Windows, macOS, Linux (Chrome or Edge):** the install icon in the address bar.
 
 After the first visit the app also opens without internet (about 10 MB).
 

@@ -1,7 +1,7 @@
 // main.js — starts the app: reads the address, shows the page for it, and answers clicks.
 //
 // Addresses:  #/  #/divan  #/divan/r (a part)  #/poem/g12  #/poem/g12/3 (its couplet 3, from 0)
-//             #/faal  #/faal/g12 (this fortune)  #/search/words
+//             #/faal  #/faal/g12 (this fortune)  #/search/words  #/install
 import { WORDS, RIGHT_TO_LEFT } from "./words.js";
 import { loadDivan, loadFaal, loadDictionary, loadMoein } from "./data.js";
 import { searchPoems, numberIn } from "./search.js";
@@ -176,22 +176,59 @@ document.addEventListener("submit", (event) => {
   else location.hash = to;
 });
 
-async function install() {
+function install() {
   if (installPrompt) {
+    $("#install-help").close();
     const prompt = installPrompt;
     installPrompt = null; // the browser lets it be used once
     prompt.prompt();
     return;
   }
-  const dialog = $("#install-help");
-  dialog.innerHTML = views.installHelp(state.lang);
-  dialog.showModal();
+  showInstallHelp(state.lang);
 }
-addEventListener("beforeinstallprompt", (event) => { event.preventDefault(); installPrompt = event; });
-addEventListener("hashchange", () => { if (/^#(\/|$)/.test(location.hash) || !location.hash) show(); });
+function showInstallHelp(lang) {
+  const dialog = $("#install-help");
+  Object.assign(dialog, { lang, dir: RIGHT_TO_LEFT.includes(lang) ? "rtl" : "ltr", innerHTML: views.installHelp(lang, Boolean(installPrompt)) });
+  if (!dialog.open) dialog.showModal();
+}
+/** The address #/install, for links from elsewhere: the first page with the way to install the app.
+    A browser lets only a click inside the app install it. Someone new here reads this in the language of the browser. */
+function followInstallLink() {
+  if (route().page !== "install") return;
+  history.replaceState(null, "", "#/");
+  const own = navigator.language.slice(0, 2);
+  showInstallHelp(saved.get("lang") ? state.lang : Object.hasOwn(WORDS, own) ? own : "en");
+}
+addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  installPrompt = event;
+  const button = $("#install-help [data-install]");
+  if (button) button.hidden = false;
+});
+addEventListener("hashchange", () => { followInstallLink(); if (/^#(\/|$)/.test(location.hash) || !location.hash) show(); });
 
 turnPagesIn(main);
 history.scrollRestoration = "manual";
+followInstallLink();
 show();
 // Offline use: the files are kept by a service worker (sw.js).
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => { /* works without, but only online */ });
+// The installed app: the browser is asked not to clear its saved files when space runs low.
+const keepFiles = () => navigator.storage?.persist?.().catch(() => { /* they stay as long as there is room */ });
+addEventListener("appinstalled", keepFiles);
+if (matchMedia("(display-mode: standalone)").matches) keepFiles();
+if ("serviceWorker" in navigator) {
+  // Looks for a new version when the app is opened and each time the reader comes back to it. The new version is loaded
+  // in the background and shown once the app is out of sight, so that nothing changes while someone is reading.
+  let updated = false;
+  const before = navigator.serviceWorker.controller; // nothing on the first visit, which is no update
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    updated = Boolean(before);
+    if (updated && document.visibilityState === "hidden") location.reload();
+  });
+  navigator.serviceWorker.register("sw.js").then((registration) => {
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") registration.update().catch(() => { /* offline: later */ });
+      else if (updated) location.reload();
+    });
+  }).catch(() => { /* works without, but only online */ });
+}

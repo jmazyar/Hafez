@@ -1,8 +1,8 @@
 {
   "lang": "fa",
   "dir": "rtl",
-  "name": "دیوان حافظ",
-  "short_name": "حافظ",
+  "name": "Hafez",
+  "short_name": "Hafez",
   "description": "دیوان حافظ شیرازی، فال حافظ و فرهنگ معین.",
   "start_url": "./",
   "scope": "./",

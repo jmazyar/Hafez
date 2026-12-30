@@ -135,7 +135,8 @@ export function meaningCard(html, more, lang) {
 
 export const message = (text, retry) => `<section class="paper full"><p>${text}</p>${retry ? `<p><button type="button" class="button red" data-retry>${retry}</button></p>` : ""}</section>`;
 
-export function installHelp(lang) {
+/** How to install the app; `ready`: the browser can do it itself, with one button. */
+export function installHelp(lang, ready) {
   const t = WORDS[lang];
-  return `<h2>${t.helpTitle}</h2><ul>${t.help.map((x) => `<li>${x}</li>`).join("")}</ul><form method="dialog"><button class="button red">${t.close}</button></form>`;
+  return `<h2>${t.helpTitle}</h2><ul>${t.help.map((x) => `<li>${x}</li>`).join("")}</ul><form method="dialog" class="buttons"><button type="button" class="button gold" data-install${ready ? "" : " hidden"}>${t.install}</button><button class="button red">${t.close}</button></form>`;
 }

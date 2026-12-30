@@ -214,6 +214,20 @@ test("a faal can be shared, copied where the browser has no share menu; a wrong 
   await page.waitForFunction(() => /چیزی نیست/.test(document.querySelector("main").innerText));
 });
 
+test("the install link opens the way to install, in the language of the browser, and a button when the browser can do it", async () => {
+  await open("#/install", { locale: "ru-RU" });
+  const dialog = page.locator("#install-help[open]"), button = dialog.locator("[data-install]");
+  assert.match(await dialog.innerText(), /Установить приложение/);
+  assert.equal(await page.evaluate(() => location.hash), "#/");
+  await page.evaluate(() => {
+    globalThis.asked = 0;
+    dispatchEvent(Object.assign(new Event("beforeinstallprompt", { cancelable: true }), { prompt: () => { globalThis.asked++; } }));
+  });
+  await button.click();
+  assert.equal(await page.evaluate(() => globalThis.asked), 1);
+  assert.equal(await dialog.count(), 0);
+});
+
 test("it opens without internet after the first visit", async () => {
   await open();
   await page.evaluate(() => navigator.serviceWorker.ready.then(() => {}));
@@ -221,4 +235,15 @@ test("it opens without internet after the first visit", async () => {
   await go("#/faal/g5");
   await page.reload();
   await page.waitForSelector(".fortune .says");
+  for (const lang of ["zh", "ar", "fa"]) { // the other languages, all poems and the complete dictionary as well
+    await page.selectOption("#language", lang);
+    await page.waitForFunction((l) => document.documentElement.lang === l, lang);
+    await go("#/poem/a118");
+    await page.waitForSelector(".couplet");
+    await go(`#/search/${encodeURIComponent("سالوس")}`);
+    await page.waitForSelector("#explained .entry");
+    await page.waitForSelector("#results li");
+    await go("#/faal/g5");
+    await page.waitForSelector(".says p");
+  }
 });
