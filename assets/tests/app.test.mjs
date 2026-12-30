@@ -214,10 +214,12 @@ test("a faal can be shared, copied where the browser has no share menu; a wrong 
   await page.waitForFunction(() => /چیزی نیست/.test(document.querySelector("main").innerText));
 });
 
-test("the install link opens the way to install, in Persian for someone new, and a button when the browser can do it", async () => {
+test("the install link opens the way to install, in English for someone new, and a button when the browser can do it", async () => {
   await open("#/install", { locale: "ru-RU" });
   const dialog = page.locator("#install-help[open]"), button = dialog.locator("[data-install]");
-  assert.match(await dialog.innerText(), /نصب برنامه/);
+  assert.match(await dialog.innerText(), /Install the app/);
+  assert.equal(await dialog.getAttribute("dir"), "ltr");
+  assert.equal(await page.getAttribute("html", "lang"), "fa"); // the app itself stays in Persian
   assert.equal(await page.evaluate(() => location.hash), "#/");
   await page.evaluate(() => {
     globalThis.asked = 0;
@@ -226,6 +228,14 @@ test("the install link opens the way to install, in Persian for someone new, and
   await button.click();
   assert.equal(await page.evaluate(() => globalThis.asked), 1);
   assert.equal(await dialog.count(), 0);
+  await page.click(".hero [data-install]"); // inside the app it is in the language of the app
+  assert.match(await dialog.innerText(), /نصب برنامه/);
+  assert.equal(await dialog.getAttribute("dir"), "rtl");
+  await page.keyboard.press("Escape");
+  await page.selectOption("#language", "ru");
+  await page.goto("about:blank");
+  await page.goto(`${url}#/install`); // a chosen language is kept
+  assert.match(await dialog.innerText(), /Установить приложение/);
 });
 
 test("it opens without internet after the first visit", async () => {
