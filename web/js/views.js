@@ -30,7 +30,7 @@ const halves = ([a, b]) => `<span>${esc(a)}</span> <span>${esc(b)}</span>`;
  * Couplets as in an old manuscript: ink in clouds of paper on gold, and the last couplet of a ghazal in the middle between two ornaments.
  * The couplets that close the stanzas (`refrains`) stand in the middle too. Every couplet can be reached: p0, p1, …  --long is the width of the longest half verse in em, which decides the size of the letters: a guess here, measured by fitVerses.
  */
-function verses(lines, { closing = false, ids = true, refrains = [] } = {}) {
+export function verses(lines, { closing = false, ids = true, refrains = [] } = {}) {
   const long = Math.max(...lines.flat().map((h) => h.replace(/[\u064b-\u0652\u0654\u0670\u200c]/g, "").length)) * 0.46;
   const last = closing && lines.length > 2 ? lines.length - 1 : -1;
   return `<div class="verses persian" lang="fa" dir="rtl" style="--long:${long.toFixed(1)}">${lines.map((line, i) => `<p class="${i === last ? "couplet closing" : refrains.includes(i) ? "couplet refrain" : "couplet"}"${ids ? ` id="p${i}"` : ""}>${halves(line)}</p>`).join("")}</div>`;
@@ -49,7 +49,7 @@ export async function fitVerses(root) {
 }
 
 /** A page of the manuscript: the painted head with its title, the verses, and the flowers of the margin. */
-const folio = ({ title, level = "h1", dome = false, body }) => `<div class="folio"><div class="leaf">
+export const folio = ({ title, level = "h1", dome = false, body }) => `<div class="folio"><div class="leaf">
 <div class="${dome ? "head dome" : "head"}"><${level} class="cartouche">${title}</${level}></div>
 ${body}</div></div>`;
 

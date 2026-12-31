@@ -4,3 +4,6 @@ dist/
 __pycache__/
 # Made or downloaded by the tools in assets/tools.
 assets/tools/text/download/
+# Made by assets/tools/pages.mjs when the app is published.
+web/poem/
+web/sitemap.xml

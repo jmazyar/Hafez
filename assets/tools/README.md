@@ -26,6 +26,10 @@ cd assets && npm ci && npx playwright install chromium && node tools/paintings/m
 
 The clouds around the verses, the vine between the columns and the blue points around the page are the SVG files in `web/img/`, drawn by hand.
 
+## Pages for search engines (`pages.mjs`)
+
+Search engines see the app as one page, since its addresses differ only after the `#`. `pages.mjs` makes a simple page for every poem (`web/poem/g1/`, …), a list of them (`web/poem/`) and `web/sitemap.xml`. The publish workflow runs it, so nothing has to be done after a change of the texts; the results are not kept in the repository. To see them on your computer: `node assets/tools/pages.mjs`, then open `/poem/` on the local server.
+
 ## Checks (`check/`)
 
 They need the browser of the tests (see above) and run from `assets/`:
